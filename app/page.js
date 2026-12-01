@@ -887,7 +887,7 @@ const page = () => {
       </Section>
 
       {/* Booking enquiry */}
-      <EnquirySection kind="general" accent="#6B1E74" />
+      <EnquirySection kind="general" page="Home" accent="#6B1E74" />
 
       <Footer />
     </div>

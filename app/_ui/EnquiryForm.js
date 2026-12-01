@@ -12,13 +12,21 @@
  *
  * Weddings and Corporates go to the events desk (EVENTS_PHONE); everything
  * else to the main line.
+ *
+ * Every enquiry is also recorded in the "Dreamasia website enquiries" Google
+ * Sheet, on the tab named after the page (ENQUIRY_SHEET_URL, see
+ * scripts/enquiries-sheet.gs). It is logged when the visitor presses send, so
+ * an enquiry is kept even if they never press Send inside WhatsApp.
  */
-import React, { useId, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { IoCallOutline, IoLogoWhatsapp, IoMailOutline, IoCheckmarkCircle } from 'react-icons/io5';
 import { Section, SectionHeading } from '@/app/_ui/PageKit';
-import { EVENTS_PHONE, MAIN_PHONE, WEB3FORMS_KEY } from '@/app/_data/park';
+import { ENQUIRY_SHEET_URL, EVENTS_PHONE, MAIN_PHONE, WEB3FORMS_KEY } from '@/app/_data/park';
 
 const GUESTS = { name: 'guests', label: 'Number of guests', type: 'number', min: 1 };
+
+/** Google Sheet tab per kind of form, when the page does not name one. */
+const TAB_FOR_KIND = { wedding: 'Weddings', corporate: 'Corporates', stay: 'Stays', general: 'Contact Us' };
 const DATE = { name: 'date', label: 'Preferred date', type: 'date' };
 
 /** Fields and wording per kind of booking. */
@@ -90,7 +98,7 @@ const KINDS = {
     phone: MAIN_PHONE,
     fields: [
       { name: 'topic', label: 'Enquiry about', type: 'select', options: ['Tickets', 'Group booking', 'Stay', 'Wedding', 'Corporate / school', 'Offers', 'Other'] },
-      { ...DATE, label: 'Visit date (if any)' },
+      { ...DATE, label: 'Visit date (if any)', sheet: 'Visit date' },
       GUESTS,
     ],
   },
@@ -138,46 +146,71 @@ function Field({ field, id }) {
  * @param kind    'wedding' | 'corporate' | 'stay' | 'park' | 'general'
  * @param context Shown in the enquiry, e.g. the park name ("Water Park").
  */
-export function EnquirySection({ kind = 'general', context, accent = '#6B1E74', id = 'enquire', tone = 'alt' }) {
+export function EnquirySection({ kind = 'general', context, page, accent = '#6B1E74', id = 'enquire', tone = 'alt' }) {
   const config = KINDS[kind] || KINDS.general;
   const uid = useId();
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const lastLogged = useRef('');
   const subject = context ? `${config.subject} — ${context}` : config.subject;
+  const tab = page || context || TAB_FOR_KIND[kind] || 'Contact Us';
 
   const fields = [
-    { name: 'name', label: 'Your name', type: 'text', required: true, autoComplete: 'name' },
+    { name: 'name', label: 'Your name', sheet: 'Name', type: 'text', required: true, autoComplete: 'name' },
     {
       name: 'phone',
       label: 'Mobile number',
+      sheet: 'Mobile',
       type: 'tel',
       required: true,
       autoComplete: 'tel',
       pattern: '[0-9+()\\s-]{10,16}',
       hint: 'A 10-digit mobile number',
     },
-    { name: 'email', label: 'Email (optional)', type: 'email', autoComplete: 'email' },
+    { name: 'email', label: 'Email (optional)', sheet: 'Email', type: 'email', autoComplete: 'email' },
     ...config.fields,
-    { name: 'message', label: 'Anything else?', type: 'textarea', wide: true, placeholder: 'Timings, packages, special requests…' },
+    { name: 'message', label: 'Anything else?', sheet: 'Message', type: 'textarea', wide: true, placeholder: 'Timings, packages, special requests…' },
   ];
 
-  /** The enquiry as readable lines, for WhatsApp and the email body alike. */
+  /**
+   * The enquiry as [heading, value] pairs, for WhatsApp, email and the Sheet
+   * alike. Headings match the Sheet's column headers.
+   */
   const collect = (form) => {
     const data = new FormData(form);
     const lines = fields
-      .map((f) => [f.label.replace(/ \(optional\)| \(if any\)/, ''), String(data.get(f.name) || '').trim()])
+      .map((f) => [f.sheet || f.label, String(data.get(f.name) || '').trim()])
       .filter(([, v]) => v);
     return { data, lines };
   };
 
+  /**
+   * Record the enquiry in the Google Sheet. sendBeacon survives the tab
+   * switching to WhatsApp; the same enquiry sent twice (email, then
+   * WhatsApp) is logged once.
+   */
+  const logToSheet = (lines, via, botcheck) => {
+    if (!ENQUIRY_SHEET_URL) return;
+    const key = JSON.stringify(lines);
+    if (key === lastLogged.current) return;
+    lastLogged.current = key;
+    const body = JSON.stringify({ page: tab, via, fields: lines, botcheck: botcheck || '' });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(ENQUIRY_SHEET_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return;
+    } catch {}
+    fetch(ENQUIRY_SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {});
+  };
+
   const sendWhatsApp = (form) => {
     if (!form.reportValidity()) return;
-    const { lines } = collect(form);
+    const { data, lines } = collect(form);
+    logToSheet(lines, 'WhatsApp', data.get('botcheck'));
     const text = [`*${subject}* (from dreamasiaworld.com)`, '', ...lines.map(([k, v]) => `${k}: ${v}`)].join('\n');
     window.open(`https://wa.me/${config.phone.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   const sendEmail = async (form) => {
     const { data, lines } = collect(form);
+    logToSheet(lines, 'Email', data.get('botcheck'));
     setStatus('sending');
     try {
       const res = await fetch('https://api.web3forms.com/submit', {

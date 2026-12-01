@@ -566,7 +566,7 @@ const ContactUs = () => {
       </div>
 
       {/* Booking enquiry */}
-      <EnquirySection kind="general" accent="#16B88D" tone="white" />
+      <EnquirySection kind="general" page="Contact Us" accent="#16B88D" tone="white" />
 
       <div className='bg-[#F7F7F7]'>
         <Footer />

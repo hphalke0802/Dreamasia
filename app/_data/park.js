@@ -55,6 +55,14 @@ export const MAIN_PHONE = { display: '+91 99234 34333', href: '+919923434333', w
 export const WEB3FORMS_KEY = '';
 
 /**
+ * Google Apps Script web app that writes every enquiry into the "Dreamasia
+ * website enquiries" Google Sheet, one tab per page (script:
+ * scripts/enquiries-sheet.gs). Empty means enquiries are not recorded.
+ * Paste the deployment URL that ends in /exec.
+ */
+export const ENQUIRY_SHEET_URL = '';
+
+/**
  * Name, address and phone. NAP consistency across the site, Google Business
  * Profile and directories is a Month 1 deliverable in the SEO proposal, so this
  * is the one place the site states it.
