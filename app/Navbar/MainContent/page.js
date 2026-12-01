@@ -3,9 +3,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { publicAsset } from "@/lib/publicAsset";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { BOOKING_URL } from "../../_data/park";
+import { navigate } from "../../_ui/PageCurtain";
 import {
   IoMenu,
   IoClose,
@@ -111,7 +112,6 @@ const NavButton = ({ item, active, children, ...rest }) => {
 };
 
 const Navbar = () => {
-  const router = useRouter();
   const pathname = usePathname();
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -218,7 +218,7 @@ const Navbar = () => {
       return;
     }
 
-    router.push(item.path);
+    navigate(item.path);
   };
 
   return (
@@ -232,7 +232,7 @@ const Navbar = () => {
         {/* Logo */}
         <button
           type="button"
-          onClick={() => router.push("/")}
+          onClick={() => navigate("/")}
           className="flex shrink-0 cursor-pointer items-center rounded-lg border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offset-2"
           style={{ ["--tw-ring-color"]: `${BRAND}55` }}
           aria-label="Dream Asia home"
@@ -365,7 +365,7 @@ const Navbar = () => {
                 type="button"
                 onClick={() => {
                   setMenuOpen(false);
-                  router.push("/");
+                  navigate("/");
                 }}
                 className="border-0 bg-transparent p-0"
                 aria-label="Dream Asia home"

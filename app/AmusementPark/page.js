@@ -30,7 +30,10 @@ import {
   Reveal,
   Accordion,
   ReviewsBand,
+  Carousel,
+  ReelCard,
 } from '../_ui/PageKit';
+import { EnquirySection } from '../_ui/EnquiryForm';
 import JsonLd from '../_ui/JsonLd';
 import { faqSchema } from '../_data/seo';
 import { AttractionHours } from '../_ui/Hours';
@@ -43,9 +46,11 @@ const HOURS = ATTRACTION_HOURS.amusementPark;
 
 const NAV_ITEMS = [
   { to: 'rides', label: 'Rides & Shows' },
+  { to: 'reels', label: 'Watch' },
   { to: 'gallery', label: 'Gallery' },
   { to: 'safety', label: 'Safety' },
   { to: 'visit', label: 'Plan Your Visit' },
+  { to: 'enquire', label: 'Enquire' },
 ];
 
 const m = (slug) => `/Assets/media/${slug}.webp`;
@@ -55,17 +60,30 @@ const m = (slug) => `/Assets/media/${slug}.webp`;
  * names are not given here because none were supplied — add them as they are.
  */
 const RIDES = [
-  { name: 'Thrill rides', type: 'Big drops', image: m('amuse-pendulum'), body: 'The big ones — for riders who want the swing, the spin and the scream.' },
-  { name: 'Family rides', type: 'All ages', image: m('amuse-swinger-2'), body: 'Rides the whole family can take together, like the giant wave swinger.' },
-  { name: 'Kids rides', type: 'Little ones', image: m('amuse-dragon'), body: 'Gentle, colourful rides sized for younger visitors, with parents close by.' },
-  { name: 'Space rides', type: 'Take off', image: m('amuse-rocket'), body: 'Climb aboard a rocket or a flying saucer and spin into orbit.' },
+  { name: 'Thrill rides', clip: 'pirate-ship', type: 'Big drops', image: m('amuse-pendulum'), body: 'The big ones — for riders who want the swing, the spin and the scream.' },
+  { name: 'Family rides', clip: 'wave-swinger', type: 'All ages', image: m('amuse-swinger-2'), body: 'Rides the whole family can take together, like the giant wave swinger.' },
+  { name: 'Kids rides', clip: 'ferris-wheel', type: 'Little ones', image: m('amuse-dragon'), body: 'Gentle, colourful rides sized for younger visitors, with parents close by.' },
+  { name: 'Space rides', clip: 'space-rocket', type: 'Take off', image: m('amuse-rocket'), body: 'Climb aboard a rocket or a flying saucer and spin into orbit.' },
   { name: 'Mini coaster', type: 'Loops & laughs', image: m('amuse-coaster'), body: 'A family coaster that twists through the themed gardens.' },
   { name: 'Live shows', type: 'Evenings', image: '/Assets/fire_show.png', body: 'Performances through the evening session, including the fire show.' },
+];
+
+/** Ride clips from the park's drone film, for the Watch carousel. */
+const REELS = [
+  { title: 'Space rocket', clip: 'space-rocket' },
+  { title: 'Wave swinger', clip: 'wave-swinger' },
+  { title: 'Pirate ship', clip: 'pirate-ship' },
+  { title: 'Ferris wheels', clip: 'ferris-wheel' },
 ];
 
 const GALLERY = [
   m('amuse-hero'),
   m('amuse-rocket'),
+  m('amuse-swings'),
+  m('amuse-pirate-boat'),
+  m('amuse-dragon'),
+  m('amuse-swinger-2'),
+  m('amuse-rocket-2'),
   m('amuse-torii'),
   m('amuse-ship'),
   m('amuse-sumo'),
@@ -201,6 +219,24 @@ const AmusementPark = () => {
 
       <Marquee items={['Thrill rides', 'Family rides', 'Kids rides', 'Live shows', 'Fire show']} />
 
+      {/* Watch */}
+      <Section id="reels" tone="grape">
+        <SectionHeading
+          eyebrow="Watch"
+          title="See the rides in motion"
+          highlight="in motion"
+          lead="Footage from the park's own drone film. Each clip plays as it scrolls into view."
+          accent={ACCENT}
+          align="center"
+        />
+
+        <Carousel label="Amusement Park ride videos" onDark itemClassName="w-[70%] sm:w-[40%] lg:w-[23.5%]">
+          {REELS.map((reel, i) => (
+            <ReelCard key={reel.clip} index={i + 1} title={reel.title} clip={reel.clip} />
+          ))}
+        </Carousel>
+      </Section>
+
       {/* Gallery */}
       <Section id="gallery">
         <SectionHeading eyebrow="Gallery" title="After the sun goes down" lead="Select any image to open it full size." accent={ACCENT} />
@@ -248,6 +284,9 @@ const AmusementPark = () => {
 
       {/* Reviews and socials */}
       <ReviewsBand accent={ACCENT} />
+
+      {/* Booking enquiry */}
+      <EnquirySection kind="park" context="Amusement Park" accent={ACCENT} />
 
       <CtaBand
         image={m('amuse-temple')}

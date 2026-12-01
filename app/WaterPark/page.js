@@ -29,6 +29,7 @@ import {
   Accordion,
   ReviewsBand,
 } from '../_ui/PageKit';
+import { EnquirySection } from '../_ui/EnquiryForm';
 import JsonLd from '../_ui/JsonLd';
 import { faqSchema } from '../_data/seo';
 import { AttractionHours } from '../_ui/Hours';
@@ -47,13 +48,14 @@ const NAV_ITEMS = [
   { to: 'gallery', label: 'Gallery' },
   { to: 'guidelines', label: 'Guidelines' },
   { to: 'visit', label: 'Plan Your Visit' },
+  { to: 'enquire', label: 'Enquire' },
 ];
 
 const ZONES = [
   {
     zone: 'Zone 1',
     name: 'Wave of Dreams',
-    image: m('wave-of-dreams-1'),
+    image: m('aerial-wavepool'),
     clip: 'wave-of-dreams',
     body: 'The wave pool at the centre of the water park — a gentle shallow end for little ones and rolling waves further out.',
   },
@@ -79,11 +81,18 @@ const ZONES = [
     body: 'A pirate-ship splash pool built for kids, with slides off the deck, splash rings and water jets.',
   },
   {
-    zone: 'Zone 5',
+    zone: 'Zone 5 · Tower 1',
     name: 'Aqua Thrill Zone',
     image: m('aqua-thrill-zone-1'),
     clip: 'aqua-thrill-zone',
-    body: 'The slide tower — six thrill slides, from twisting tubes to steep drops, for the thrill-seekers in the group.',
+    body: 'The first slide tower — six thrill slides, from twisting tubes to steep drops, for the thrill-seekers in the group.',
+  },
+  {
+    zone: 'Zone 5 · Tower 2',
+    name: 'Aqua Thrill Zone',
+    image: m('tower-two'),
+    clip: 'tower-two',
+    body: 'The second slide tower, beside the entrance plaza — a giant funnel slide and long twisting tube slides.',
   },
 ];
 
@@ -101,14 +110,17 @@ const GALLERY = [
   m('aqua-drift-3'),
   m('aqua-thrill-zone-5'),
   m('aqua-treasure-bay-4'),
-  m('aerial-wavepool'),
+  m('wave-pool-cheer'),
   m('aerial-slide-tower'),
   m('aerial-lazy-river'),
+  m('tower-two-2'),
+  m('aerial-slides'),
 ];
 
 /** Zone clips for the reel carousel. */
 const REELS = [
-  { title: 'Aqua Thrill Zone', clip: 'aqua-thrill-zone' },
+  { title: 'Aqua Thrill Zone · Tower 1', clip: 'aqua-thrill-zone' },
+  { title: 'Tower 2', clip: 'tower-two' },
   { title: 'Wave of Dreams', clip: 'wave-of-dreams' },
   { title: 'Aqua Drift', clip: 'aqua-drift' },
   { title: 'Aqua Treasure Bay', clip: 'aqua-treasure-bay' },
@@ -166,7 +178,7 @@ const WaterPark = () => {
         eyebrow="Water Park"
         title="Make a splash in five zones"
         highlight="splash"
-        subtitle={`Wave pool, rain dance, lazy river, a pirate-ship splash pool and the slide tower. Open ${HOURS.opens} to ${HOURS.closes}.`}
+        subtitle={`Wave pool, rain dance, lazy river, a pirate-ship splash pool and two slide towers. Open ${HOURS.opens} to ${HOURS.closes}.`}
         mascot="/Assets/media/site/taro-slide.webp"
       >
         <CtaButton href={BOOKING_URL} external>
@@ -197,7 +209,7 @@ const WaterPark = () => {
         <div className="space-y-16 sm:space-y-24">
           {ZONES.map((zone, i) => (
             <SplitRow
-              key={zone.name}
+              key={zone.zone}
               image={zone.image}
               imageAlt={`${zone.name}, ${zone.zone} of the Dream Asia water park`}
               eyebrow={zone.zone}
@@ -212,7 +224,7 @@ const WaterPark = () => {
         </div>
       </Section>
 
-      <Marquee items={['Wave of Dreams', 'Aqua Beats', 'Aqua Drift', 'Aqua Treasure Bay', 'Aqua Thrill Zone']} />
+      <Marquee items={['Wave of Dreams', 'Aqua Beats', 'Aqua Drift', 'Aqua Treasure Bay', 'Aqua Thrill Zone', 'Tower 2']} />
 
       {/* Reels */}
       <Section id="reels" tone="grape">
@@ -284,6 +296,9 @@ const WaterPark = () => {
 
       {/* Reviews, guest moments and socials */}
       <ReviewsBand moments={MOMENTS} accent={ACCENT} />
+
+      {/* Booking enquiry */}
+      <EnquirySection kind="park" context="Water Park" accent={ACCENT} />
 
       <CtaBand
         image={m('aqua-thrill-zone-2')}

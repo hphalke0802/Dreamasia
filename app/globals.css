@@ -58,6 +58,111 @@
   }
 }
 
+/*
+ * Page curtain (app/_ui/PageCurtain.js): drops over the page with the next
+ * page's name while it loads, then lifts. Keyframes, not transitions, because
+ * the element mounts at the moment it is needed.
+ */
+.u-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(120% 90% at 50% 30%, var(--color-grape) 0%, var(--color-grape-deep) 72%);
+  color: #fff;
+  text-align: center;
+  will-change: transform;
+}
+
+.u-curtain.is-down {
+  animation: curtain-down 0.42s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.u-curtain.is-up {
+  animation: curtain-up 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.u-curtain__inner {
+  padding: 0 24px;
+  animation: curtain-text 0.5s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.u-curtain.is-up .u-curtain__inner {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.u-curtain__logo {
+  height: 64px;
+  width: auto;
+  margin: 0 auto 26px;
+  padding: 8px 16px;
+  background: #fff;
+  border-radius: 16px;
+}
+
+.u-curtain__eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-sun);
+}
+
+.u-curtain__title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 9vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.u-curtain__dots {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.u-curtain__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--color-sun);
+  animation: curtain-dot 0.9s ease-in-out infinite;
+}
+
+.u-curtain__dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.u-curtain__dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes curtain-down {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes curtain-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+
+@keyframes curtain-text {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes curtain-dot {
+  0%, 100% { opacity: 0.35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-6px); }
+}
+
 /* Route entrance, applied by app/template.js. */
 .u-page-in {
   animation: page-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;

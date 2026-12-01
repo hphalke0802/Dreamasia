@@ -5,9 +5,10 @@ import Script from "next/script"; // ✅ import Script
 import { SITE_URL } from "./_data/park";
 import { organizationSchema } from "./_data/seo";
 import JsonLd from "./_ui/JsonLd";
+import PageCurtain from "./_ui/PageCurtain";
 
 const poppins = Poppins({
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -70,6 +71,9 @@ export default function RootLayout({ children }) {
         <JsonLd data={organizationSchema()} />
 
         {children}
+
+        {/* Curtain with the next page's name while it loads. */}
+        <PageCurtain />
 
         {/* ✅ Meta Pixel Code */}
         <Script id="facebook-pixel" strategy="lazyOnload">

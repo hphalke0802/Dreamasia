@@ -31,15 +31,17 @@ import {
   Accordion,
   ReviewsBand,
 } from '../_ui/PageKit';
+import { EnquirySection } from '../_ui/EnquiryForm';
 import JsonLd from '../_ui/JsonLd';
 import { faqSchema } from '../_data/seo';
-import { WEDDINGS_YOUTUBE } from '../_data/park';
+import { WEDDINGS_YOUTUBE, EVENTS_PHONE } from '../_data/park';
 
 /** The deep purple the Weddings page has always used. */
 const ACCENT = '#661C6F';
 
 /** Existing contact route — enquiries continue to go through it. */
-const ENQUIRY_URL = '/Footer/Components/ContactUs';
+/** Enquiry buttons scroll to the booking form on this page. */
+const ENQUIRY_URL = '#enquire';
 
 const m = (slug) => `/Assets/media/${slug}.webp`;
 
@@ -73,19 +75,20 @@ const NAV_ITEMS = [
   { to: 'gallery', label: 'Gallery' },
   { to: 'services', label: 'What We Do' },
   { to: 'questions', label: 'Questions' },
+  { to: 'enquire', label: 'Enquire' },
 ];
 
 /** The three settings, as named in the client's Wedding Brochure. */
 const VENUES = [
   {
-    image: m('wedding-venue-palace'),
+    image: m('palace-hero'),
     eyebrow: '16 rooms & 2 dormitories',
     title: 'Palace Courtyard',
     highlight: 'Palace',
     body: 'A royal setting for a grand celebration — the palace façade, a big open lawn and carved chhatris, with rooms for family right beside it. Lit up at night, it is the backdrop most couples choose for the reception.',
   },
   {
-    image: m('bali-pool-dusk'),
+    image: m('bali-row'),
     eyebrow: '5 Bali villas',
     title: 'Resort of Asia',
     highlight: 'Resort',
@@ -177,8 +180,8 @@ const Weddings = () => {
         <CtaButton href={ENQUIRY_URL} accent={ACCENT}>
           Plan Your Wedding
         </CtaButton>
-        <CtaButton href="#gallery" variant="ghost">
-          See the Venues
+        <CtaButton href={`tel:${EVENTS_PHONE.href}`} variant="ghost">
+          Call {EVENTS_PHONE.display}
         </CtaButton>
       </PageHero>
 
@@ -363,6 +366,9 @@ const Weddings = () => {
       {/* Reviews, guest moments and socials */}
       <ReviewsBand moments={GUEST_MOMENTS} accent={ACCENT} />
 
+      {/* Booking enquiry */}
+      <EnquirySection kind="wedding" accent={ACCENT} />
+
       <CtaBand
         image={m('wedding-fireworks')}
         title="Tell us about your day"
@@ -375,6 +381,9 @@ const Weddings = () => {
         </CtaButton>
         <CtaButton href="/Hotels" variant="ghost">
           Guest Accommodation
+        </CtaButton>
+        <CtaButton href={`tel:${EVENTS_PHONE.href}`} variant="ghost">
+          Call {EVENTS_PHONE.display}
         </CtaButton>
       </CtaBand>
 

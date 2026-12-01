@@ -141,7 +141,11 @@ function EXTRA_PHOTOS() {
       ['aerial-lazy-river', 'DJI_0427.JPG'],
       ['aerial-tents', 'DJI_0344.JPG'],
       ['aerial-bali', 'DJI_0381.JPG'],
+      // Tower 2: the funnel-and-spiral slide tower by the entrance plaza
+      ['tower-two', 'DJI_0376.JPG'],
+      ['tower-two-2', 'DJI_0370.JPG'],
     ]),
+    ...list('Water Park/WAVE OF DREAMS (Wavepool)', [['wave-pool-cheer', 'DSC_0425.JPG']]),
 
     // Amusement Park
     ...list('amusement park', [['amuse-hero', '207A4382.JPG']], 1920),
@@ -157,6 +161,9 @@ function EXTRA_PHOTOS() {
       ['amuse-gate', '207A4370.JPG'],
       ['amuse-pavilion', '207A4365.JPG'],
       ['amuse-temple', '207A4398.JPG'],
+      ['amuse-swings', '207A4383.JPG'],
+      ['amuse-pirate-boat', '207A4391.JPG'],
+      ['amuse-rocket-2', '207A4378.JPG'],
     ]),
 
     // Stays — Palace Courtyard
@@ -193,12 +200,15 @@ function EXTRA_PHOTOS() {
       ['bali-lounge', 'reception/207A4410.JPG'],
     ]),
 
-    // Stays — Wavy Stay
+    // Stays — Wavy Stay. Its 21 rooms are the modern, cove-lit ones
+    // (207A4572-4599). The four-poster rooms filed in the same folder are not
+    // Wavy Stay (client feedback, Dec 2026), so wavy-theme* stay off its card.
     ...list('wavy stay rooms', [
       ['wavy-facade', '207A4528.JPG'],
       ['wavy-pool', '207A4562.JPG'],
       ['wavy-room', '207A4579.JPG'],
       ['wavy-room-2', '207A4583.JPG'],
+      ['wavy-room-3', '207A4582.JPG'],
       ['wavy-suite', '207A4591.JPG'],
       ['wavy-theme', '207A4600.JPG'],
       ['wavy-theme-2', '207A4621.JPG'],
@@ -251,19 +261,39 @@ const CLIP_LIST = [
   { slug: 'cyclone-360', src: `${AP}/CYCLONE 360/DSC_0133.MOV`, start: 8, dur: 6, turn: 2 },
   { slug: 'archers-arena', src: `${AP}/ARCHER'S ARENA/VID_20240601_164355.mp4`, start: 0, dur: 4 },
 
-  { slug: 'wave-of-dreams', src: `${WP}/WAVE OF DREAMS (Wavepool)/video/IMG_4248.MOV`, start: 1, dur: 6 },
+  // The wave pool is 4K footage; it gets a lighter compression than the rest
+  // (crf/hcrf) because the client found the earlier cut soft.
+  { slug: 'wave-of-dreams', src: `${WP}/WAVE OF DREAMS (Wavepool)/video/IMG_4248.MOV`, start: 1, dur: 5, crf: 27, hcrf: 26 },
   { slug: 'aqua-drift', src: `${WP}/AQUA DRIFT/video/VID_20240518_150310.mp4`, start: 12, dur: 6 },
   { slug: 'aqua-beats', src: `${WP}/AQUA BEATS/video/Aqua Beats.mp4`, start: 10, dur: 6 },
   { slug: 'aqua-thrill-zone', src: `${WP}/AQUA THRILL ZONE (Tower 1)/video/Aqua thrill zone.mp4`, start: 12.5, dur: 6 },
   { slug: 'aqua-treasure-bay', src: `${WP}/AQUA TREASURE BAY (Pirate Ship)/video/aqua treasure bay.mp4`, start: 13.5, dur: 5.5 },
+
+  // Cut from the park's own drone film (YouTube/pYwOSOUDzoU). `film` marks
+  // footage carrying the burned-in logo top right: hover cuts drop it with
+  // FILM_CROP, and the tall reel cuts sit left of it (`cx` = horizontal
+  // position of the 9:16 window, 0 = left edge, 0.5 = centre).
+  { slug: 'tower-two', src: 'YouTube/pYwOSOUDzoU.mp4', start: 91.5, dur: 6, film: true, cx: 0.35 },
+  { slug: 'space-rocket', src: 'YouTube/pYwOSOUDzoU.mp4', start: 340, dur: 6, film: true, cx: 0.5 },
+  { slug: 'wave-swinger', src: 'YouTube/pYwOSOUDzoU.mp4', start: 356, dur: 6, film: true, cx: 0.5 },
+  { slug: 'pirate-ship', src: 'YouTube/pYwOSOUDzoU.mp4', start: 366, dur: 5, film: true, cx: 0.5 },
+  { slug: 'ferris-wheel', src: 'YouTube/pYwOSOUDzoU.mp4', start: 391, dur: 5, film: true, cx: 0.5 },
 ];
+
+/**
+ * The park and wedding films carry the Dreamasia logo burned into the top
+ * right (about x >= 1460, y <= 170 of 1920x1080). Dropping the top 172 px and
+ * keeping 16:9 removes it entirely; output is scaled back up afterwards.
+ */
+const FILM_CROP = 'crop=1614:908:153:172';
 
 const ff = (args) => execFileSync(FFMPEG, ['-nostdin', '-v', 'error', '-y', ...args], { maxBuffer: 256 * 1024 * 1024 });
 
 const kb = (file) => Math.round(fs.statSync(file).size / 1024);
 
 async function buildPhotos() {
-  for (const item of PHOTOS) {
+  const pick = process.argv[3];
+  for (const item of PHOTOS.filter((p) => !pick || pick.split(',').includes(p.slug))) {
     const input = item.video
       ? ff(['-ss', String(item.at), '-i', path.join(SRC, item.video), '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'])
       : path.join(SRC, item.src);
@@ -286,7 +316,7 @@ async function buildPhotos() {
 
 async function buildClips() {
   const pick = process.argv[3];
-  for (const clip of CLIP_LIST.filter((c) => !pick || c.slug === pick)) {
+  for (const clip of CLIP_LIST.filter((c) => !pick || pick.split(',').includes(c.slug))) {
     const input = path.join(SRC, clip.src);
     if (!fs.existsSync(input)) {
       console.warn('missing', clip.src);
@@ -295,14 +325,15 @@ async function buildClips() {
 
     const filters = [];
     if (clip.turn !== undefined) filters.push(`transpose=${clip.turn}`);
-    if (clip.fit === 'crop') filters.push('crop=ih*9/16:ih');
-    filters.push('scale=540:960:force_original_aspect_ratio=increase', 'crop=540:960', 'fps=24', 'format=yuv420p');
+    if (clip.cx !== undefined) filters.push(`crop=ih*9/16:ih:(iw-ih*9/16)*${clip.cx}:0`);
+    else if (clip.fit === 'crop') filters.push('crop=ih*9/16:ih');
+    filters.push('scale=540:960:force_original_aspect_ratio=increase:flags=lanczos', 'crop=540:960', 'fps=24', 'format=yuv420p');
 
     const out = path.join(CLIPS, `${clip.slug}.mp4`);
     ff([
       '-ss', String(clip.start), '-t', String(clip.dur), '-i', input,
       '-vf', filters.join(','),
-      '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '29', '-profile:v', 'high',
+      '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(clip.crf || 29), '-profile:v', 'high',
       '-movflags', '+faststart', out,
     ]);
 
@@ -410,7 +441,7 @@ async function buildHover() {
   fs.mkdirSync(HOVER, { recursive: true });
   const pick = process.argv[3];
 
-  for (const clip of CLIP_LIST.filter((c) => !pick || c.slug === pick)) {
+  for (const clip of CLIP_LIST.filter((c) => !pick || pick.split(',').includes(c.slug))) {
     const input = path.join(SRC, clip.src);
     if (!fs.existsSync(input)) {
       console.warn('missing', clip.src);
@@ -418,13 +449,14 @@ async function buildHover() {
     }
     const filters = [];
     if (clip.turn !== undefined) filters.push(`transpose=${clip.turn}`);
-    filters.push('scale=640:480:force_original_aspect_ratio=increase', 'crop=640:480', 'fps=24', 'format=yuv420p');
+    if (clip.film) filters.push(FILM_CROP);
+    filters.push('scale=640:480:force_original_aspect_ratio=increase:flags=lanczos', 'crop=640:480', 'fps=24', 'format=yuv420p');
 
     const out = path.join(HOVER, `${clip.slug}.mp4`);
     ff([
       '-ss', String(clip.start), '-t', String(clip.dur), '-i', input,
       '-vf', filters.join(','),
-      '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-profile:v', 'high',
+      '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(clip.hcrf || 30), '-profile:v', 'high',
       '-movflags', '+faststart', out,
     ]);
     console.log(`hover  ${clip.slug.padEnd(22)} ${kb(out)} KB`);
@@ -440,33 +472,57 @@ const PARK_FILM = path.join(YT, 'pYwOSOUDzoU.mp4'); // "Complete Theme Park Vide
 const WEDDING_FILM = path.join(YT, 'uIK4SOetsgo.mp4'); // "Destination Wedding Property"
 const SCHOOL_FILM = path.join(YT, '3ce5tX1si-s.mp4'); // "School Picnic" (360p only)
 
+/*
+ * `parts` turns a hero into a montage of [start, seconds] cuts joined with a
+ * short cross-fade. The home loop follows the client's brief: the entrance
+ * gate first, then the water, adventure and amusement parks. Corporates
+ * shows the stays (villas, pool, Palace Courtyard rooms) from the wedding
+ * property film.
+ */
 const HEROES = [
-  { slug: 'home', src: PARK_FILM, start: 4 },
+  { slug: 'home', src: PARK_FILM, parts: [[3, 9], [92, 5], [256, 5], [340, 5]] },
   { slug: 'water', src: PARK_FILM, start: 90 },
   { slug: 'adventure', src: PARK_FILM, start: 254 },
   { slug: 'amusement', src: PARK_FILM, start: 336 },
-  { slug: 'corporates', src: PARK_FILM, start: 410 },
+  { slug: 'corporates', src: WEDDING_FILM, parts: [[54, 7], [63, 8], [135, 7]] },
   { slug: 'weddings', src: WEDDING_FILM, start: 122 },
   { slug: 'stays', src: WEDDING_FILM, start: 44 },
 ];
+
+/** Cut one hero (single 20 s window or a cross-faded montage) through `vf`. */
+function cutHero(item, vf, out, crf) {
+  const parts = item.parts || [[item.start, 20]];
+  const fade = 0.6;
+  const inputs = parts.flatMap(([s, d]) => ['-ss', String(s), '-t', String(d), '-i', item.src]);
+  const graph = parts.map((_, i) => `[${i}:v]${vf},settb=AVTB,setpts=PTS-STARTPTS[v${i}]`);
+  let last = 'v0';
+  let length = parts[0][1];
+  for (let i = 1; i < parts.length; i++) {
+    graph.push(`[${last}][v${i}]xfade=transition=fade:duration=${fade}:offset=${(length - fade).toFixed(2)}[x${i}]`);
+    last = `x${i}`;
+    length += parts[i][1] - fade;
+  }
+  graph.push(`[${last}]format=yuv420p[out]`); // xfade can hand back 4:4:4
+  ff([
+    ...inputs,
+    '-filter_complex', graph.join(';'), '-map', '[out]',
+    '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-profile:v', 'high',
+    '-movflags', '+faststart', out,
+  ]);
+}
 
 async function buildHeroes() {
   const HERO = path.join(MEDIA, 'hero');
   fs.mkdirSync(HERO, { recursive: true });
   const pick = process.argv[3];
 
-  for (const item of HEROES.filter((h) => !pick || h.slug === pick)) {
+  for (const item of HEROES.filter((h) => !pick || pick.split(',').includes(h.slug))) {
     if (!fs.existsSync(item.src)) {
       console.warn('missing hero source:', item.src);
       continue;
     }
     const out = path.join(HERO, `${item.slug}.mp4`);
-    ff([
-      '-ss', String(item.start), '-t', '20', '-i', item.src,
-      '-vf', 'scale=1280:-2,fps=24,format=yuv420p',
-      '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '33', '-profile:v', 'high',
-      '-movflags', '+faststart', out,
-    ]);
+    cutHero(item, `${FILM_CROP},scale=1280:720,fps=24,format=yuv420p`, out, 33);
     console.log(`hero   ${item.slug.padEnd(14)} ${kb(out)} KB`);
   }
 
@@ -547,19 +603,16 @@ async function buildPhone() {
   for (const name of PHONE_TALL) await crop(name, 3 / 5, 1200);
   for (const name of PHONE_SQUARE) await crop(name, 1, 1000);
 
-  // Tall 432x720 cuts of the hero loops, from the same moments.
-  for (const item of HEROES) {
+  // Tall 432x720 cuts of the hero loops, from the same moments. The centre
+  // strip (x 636-1284 of 1920) never reaches the burned-in logo.
+  const pick = process.argv[3];
+  for (const item of HEROES.filter((h) => !pick || pick.split(',').includes(h.slug))) {
     if (!fs.existsSync(item.src)) {
       console.warn('missing hero source:', item.src);
       continue;
     }
     const out = path.join(MEDIA, 'hero', `${item.slug}-m.mp4`);
-    ff([
-      '-ss', String(item.start), '-t', '20', '-i', item.src,
-      '-vf', 'crop=ih*3/5:ih,scale=432:720,fps=24,format=yuv420p',
-      '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '34', '-profile:v', 'high',
-      '-movflags', '+faststart', out,
-    ]);
+    cutHero(item, 'crop=ih*3/5:ih,scale=432:720,fps=24,format=yuv420p', out, 34);
     console.log(`phone  hero/${item.slug}-m.mp4`.padEnd(34) + `${kb(out)} KB`);
   }
 }

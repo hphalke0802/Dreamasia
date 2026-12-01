@@ -7,13 +7,13 @@ import { FaLocationDot } from "react-icons/fa6";
 import { GiStopwatch } from "react-icons/gi";
 import Navbar from '@/app/Navbar/MainContent/page';
 import Footer from '@/app/Footer/MainContent/page';
-import { useRouter } from 'next/navigation';
 import Maintenance from '@/app/Miantenance/page';
 import { NAP, PARK_HOURS } from '../../../_data/park';
 import { HeroImage, SocialLinks } from '@/app/_ui/PageKit';
+import { EnquirySection } from '@/app/_ui/EnquiryForm';
+import { navigate } from '@/app/_ui/PageCurtain';
 
 const ContactUs = () => {
-  const router = useRouter();
 
   // Prevent right-click
   useEffect(() => {
@@ -381,7 +381,7 @@ const ContactUs = () => {
             {/* Lost & Found */}
             <button
               type="button"
-              onClick={() => router.push("/LostItemsReport")}
+              onClick={() => navigate("/LostItemsReport")}
               className="group flex min-h-[220px] w-full cursor-pointer flex-col items-center justify-center rounded-[17px] border-0 bg-white px-5 py-7 text-center shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
 
@@ -463,7 +463,7 @@ const ContactUs = () => {
                 We'll let you know if there's a match with any item found at Dream Asia.
               </p>
               <button
-                onClick={() => router.push("/LostItemsReport")}
+                onClick={() => navigate("/LostItemsReport")}
                 className='inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border-0 bg-sun px-6 font-semibold text-grape-deep shadow-[0_4px_0_0_#C98500] transition-transform duration-200 hover:-translate-y-0.5 lg:mt-6'>Report Lost Item</button>
             </div>
 
@@ -564,6 +564,9 @@ const ContactUs = () => {
         </div>
 
       </div>
+
+      {/* Booking enquiry */}
+      <EnquirySection kind="general" accent="#16B88D" tone="white" />
 
       <div className='bg-[#F7F7F7]'>
         <Footer />

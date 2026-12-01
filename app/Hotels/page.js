@@ -35,6 +35,7 @@ import {
   Accordion,
   ReviewsBand,
 } from '../_ui/PageKit';
+import { EnquirySection } from '../_ui/EnquiryForm';
 import JsonLd from '../_ui/JsonLd';
 import { faqSchema } from '../_data/seo';
 import { BOOKING_URL } from '../_data/park';
@@ -51,12 +52,12 @@ const GALLERY = [
   m('bali-villa'),
   m('bali-verandah'),
   m('bali-dusk'),
-  m('wavy-theme'),
+  m('wavy-room-3'),
   m('wavy-room'),
   m('wavy-pool'),
   m('palace-court'),
   m('palace-room'),
-  m('palace-view'),
+  m('palace-court-2'),
   m('bali-reception'),
   m('bali-cafe'),
   m('bali-path'),
@@ -69,6 +70,7 @@ const NAV_ITEMS = [
   { to: 'gallery', label: 'Gallery' },
   { to: 'amenities', label: 'Amenities' },
   { to: 'information', label: 'Good to Know' },
+  { to: 'enquire', label: 'Enquire' },
 ];
 
 /** The three properties, as described in the client's brochure. */
@@ -84,9 +86,9 @@ const PROPERTIES = [
   {
     name: 'Wavy Stay',
     detail: '21 modern rooms',
-    image: m('wavy-theme'),
-    gallery: [m('wavy-room'), m('wavy-facade'), m('wavy-pool')],
-    body: 'Twenty-one air-conditioned rooms right by the park entrance, including themed four-poster rooms. The practical choice for families and groups who want to be housed together.',
+    image: m('wavy-room-3'),
+    gallery: [m('wavy-room'), m('wavy-suite'), m('wavy-facade')],
+    body: 'Twenty-one modern air-conditioned rooms right by the park entrance. The practical choice for families and groups who want to be housed together.',
     specs: ['21 rooms', 'Air-conditioned', 'Families & groups'],
   },
   {
@@ -203,8 +205,8 @@ const Stays = () => {
 
         <div className="space-y-20 sm:space-y-28">
           <SplitRow
-            image={m('bali-pool-dusk')}
-            imageAlt="The Resort of Asia pool at dusk"
+            image={m('entrance-day')}
+            imageAlt="The Dream Asia castle gate, steps from the rooms"
             eyebrow="Location"
             title="Steps from the gates"
             highlight="Steps"
@@ -227,8 +229,8 @@ const Stays = () => {
           </SplitRow>
 
           <SplitRow
-            image={m('palace-view')}
-            imageAlt="The palace lawn seen through the Palace Courtyard arches"
+            image={m('palace-front')}
+            imageAlt="The Palace Courtyard front at sunset"
             eyebrow="Groups"
             title="Built for every shape of party"
             highlight="every shape"
@@ -362,6 +364,9 @@ const Stays = () => {
 
       {/* Reviews and socials */}
       <ReviewsBand accent={ACCENT} />
+
+      {/* Booking enquiry */}
+      <EnquirySection kind="stay" accent={ACCENT} />
 
       <CtaBand
         image={m('bali-night')}

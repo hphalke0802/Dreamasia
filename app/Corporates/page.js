@@ -30,6 +30,8 @@ import {
   FeatureVideo,
   ReviewsBand,
 } from '../_ui/PageKit';
+import { EVENTS_PHONE } from '../_data/park';
+import { EnquirySection } from '../_ui/EnquiryForm';
 import JsonLd from '../_ui/JsonLd';
 import { faqSchema } from '../_data/seo';
 
@@ -37,7 +39,8 @@ import { faqSchema } from '../_data/seo';
 const ACCENT = '#6B1E74';
 
 /** Existing contact route — enquiries continue to go through it. */
-const ENQUIRY_URL = '/Footer/Components/ContactUs';
+/** Enquiry buttons scroll to the booking form on this page. */
+const ENQUIRY_URL = '#enquire';
 
 const NAV_ITEMS = [
   { to: 'segments', label: 'Who It Is For' },
@@ -45,6 +48,7 @@ const NAV_ITEMS = [
   { to: 'gallery', label: 'Gallery' },
   { to: 'facilities', label: 'Facilities' },
   { to: 'questions', label: 'Questions' },
+  { to: 'enquire', label: 'Enquire' },
 ];
 
 const SEGMENTS = [
@@ -177,8 +181,8 @@ const Corporates = () => {
         <CtaButton href={ENQUIRY_URL} accent={ACCENT}>
           Request a Quote
         </CtaButton>
-        <CtaButton href="#segments" variant="ghost">
-          See Packages
+        <CtaButton href={`tel:${EVENTS_PHONE.href}`} variant="ghost">
+          Call {EVENTS_PHONE.display}
         </CtaButton>
       </PageHero>
 
@@ -306,8 +310,8 @@ const Corporates = () => {
       {/* Facilities */}
       <Section id="facilities">
         <SplitRow
-          image="/Assets/webp/outdoor-games.webp"
-          imageAlt="Outdoor group games area"
+          image={m('aerial-tents')}
+          imageAlt="The event lawn and tents at Dream Asia, from the air"
           eyebrow="Facilities"
           title="Space for the whole group at once"
           accent={ACCENT}
@@ -346,6 +350,9 @@ const Corporates = () => {
       {/* Reviews, guest moments and socials */}
       <ReviewsBand moments={MOMENTS} accent={ACCENT} />
 
+      {/* Booking enquiry */}
+      <EnquirySection kind="corporate" accent={ACCENT} />
+
       <CtaBand
         image={m('palace-lawn')}
         title="Planning something for your group?"
@@ -357,6 +364,9 @@ const Corporates = () => {
         </CtaButton>
         <CtaButton href="/Hotels" variant="ghost">
           Add Accommodation
+        </CtaButton>
+        <CtaButton href={`tel:${EVENTS_PHONE.href}`} variant="ghost">
+          Call {EVENTS_PHONE.display}
         </CtaButton>
       </CtaBand>
 

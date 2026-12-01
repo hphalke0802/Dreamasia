@@ -21,7 +21,7 @@
  * someone opens the lightbox.
  */
 
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { publicAsset } from '@/lib/publicAsset';
@@ -447,7 +447,9 @@ export function CtaButton({ href, onClick, children, variant = 'solid', external
   }
 
   if (href) {
-    const isInternal = href.startsWith('#');
+    // Anchors, phone and mail links stay in the tab; a new tab for tel: or
+    // mailto: just leaves a blank page behind on phones.
+    const isInternal = /^(#|tel:|mailto:)/.test(href);
 
     return (
       <a
@@ -692,6 +694,28 @@ export function Carousel({ children, label, onDark = false, itemClassName = 'w-[
  * Grid cells load generated WebP thumbnails; the lightbox fetches the original
  * only once opened. Arrow keys move between photos, Escape closes.
  */
+/*
+ * How many photos fill whole rows at each breakpoint, so a gallery never ends
+ * on a half-empty row. The grid is 2 / 3 / 4 columns and, from md up, the
+ * first photo spans 2x2 (4 cells): visible counts must satisfy
+ *   base: v % 2 == 0     md: (v + 3) % 3 == 0     lg: (v + 3) % 4 == 0.
+ * Photos past the count are hidden at that size only; the lightbox still
+ * steps through all of them.
+ */
+function fullRows(n) {
+  const best = (ok) => {
+    for (let v = n; v > 0; v--) if (ok(v)) return v;
+    return n;
+  };
+  const base = best((v) => v % 2 === 0);
+  const md = best((v) => (v + 3) % 3 === 0);
+  const lg = best((v) => (v + 3) % 4 === 0);
+  return {
+    classes: (i) =>
+      [i < base ? 'block' : 'hidden', i < md ? 'md:block' : 'md:hidden', i < lg ? 'lg:block' : 'lg:hidden'].join(' '),
+  };
+}
+
 export function PhotoGrid({ images, accent = GRAPE, captionPrefix = 'Photo' }) {
   const [open, setOpen] = useState(null);
   const reduce = useReducedMotion();
@@ -723,6 +747,8 @@ export function PhotoGrid({ images, accent = GRAPE, captionPrefix = 'Photo' }) {
   const lightboxBtn =
     'absolute inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-white/10 text-2xl text-white transition-colors duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sun/60';
 
+  const fill = useMemo(() => fullRows(count), [count]);
+
   return (
     <>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
@@ -732,9 +758,9 @@ export function PhotoGrid({ images, accent = GRAPE, captionPrefix = 'Photo' }) {
             type="button"
             onClick={() => setOpen(i)}
             aria-label={`Open ${captionPrefix.toLowerCase()} ${i + 1} of ${count} at full size`}
-            className={`group relative block w-full cursor-pointer overflow-hidden rounded-2xl bg-paper-deep focus-visible:outline-none focus-visible:ring-4 sm:rounded-3xl ${
+            className={`group relative w-full cursor-pointer overflow-hidden rounded-2xl bg-paper-deep focus-visible:outline-none focus-visible:ring-4 sm:rounded-3xl ${
               i === 0 ? 'md:col-span-2 md:row-span-2' : ''
-            }`}
+            } ${fill.classes(i)}`}
             style={{ aspectRatio: i === 0 ? undefined : '4 / 3', ['--tw-ring-color']: accent }}
           >
             <img
@@ -1026,12 +1052,34 @@ export function Clip({ src, poster, alt = '', className = '' }) {
 }
 
 /**
+ * The clip's first frame as a lazy image under the video, so a card shows a
+ * picture as soon as it nears the screen instead of an empty frame while a
+ * slow server answers. An unloaded <video> is transparent, so this shows
+ * through until the video paints over it.
+ */
+function ClipStill({ clip, className }) {
+  return (
+    <img
+      src={publicAsset(`/Assets/media/clips/${clip}.webp`)}
+      alt=""
+      aria-hidden="true"
+      width={540}
+      height={960}
+      loading="lazy"
+      decoding="async"
+      className={className}
+    />
+  );
+}
+
+/**
  * "Popular rides" card — a tall numbered clip with the ride name, the park it
  * belongs to, and an optional link.
  */
 export function ReelCard({ index, title, tag, clip, href }) {
   const body = (
     <>
+      <ClipStill clip={clip} className="absolute inset-0 h-full w-full object-cover" />
       <Clip
         src={`/Assets/media/clips/${clip}.mp4`}
         poster={`/Assets/media/clips/${clip}.webp`}
@@ -1370,12 +1418,15 @@ export function GuestGallery({ items, compact = false }) {
         >
           <figure className="group relative h-full overflow-hidden rounded-[1.25rem] bg-paper-deep">
             {item.clip ? (
+              <>
+              <ClipStill clip={item.clip} className="absolute inset-0 h-full w-full object-cover" />
               <Clip
                 src={`/Assets/media/clips/${item.clip}.mp4`}
                 poster={`/Assets/media/clips/${item.clip}.webp`}
                 alt={item.caption}
                 className="absolute inset-0 h-full w-full object-cover"
               />
+              </>
             ) : (
               <img
                 src={publicAsset(thumb(item.photo))}

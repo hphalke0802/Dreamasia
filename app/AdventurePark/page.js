@@ -34,6 +34,7 @@ import {
   Accordion,
   ReviewsBand,
 } from '../_ui/PageKit';
+import { EnquirySection } from '../_ui/EnquiryForm';
 import JsonLd from '../_ui/JsonLd';
 import { faqSchema } from '../_data/seo';
 import { AttractionHours } from '../_ui/Hours';
@@ -64,7 +65,6 @@ const RIDES = [
   { name: 'Wild Wrangle', clip: 'wild-wrangle', type: 'Arena', image: m('wild-wrangle'), body: 'Hold on to the mechanical bull for as long as you can.' },
   { name: "Archer's Arena", clip: 'archers-arena', type: 'Aim', image: m('archers-arena'), body: 'Target archery in covered lanes, with coaching for first-timers.' },
   { name: 'Wild West', clip: 'wild-west', type: 'Aim', image: m('wild-west'), body: 'An air-rifle shooting range — line up the sights and hit the target.' },
-  { name: 'Tunnel of Terror', type: 'Walk-through', image: m('tunnel-of-terror'), body: 'A glowing, spinning tunnel to walk through — if you can stay upright.' },
 ];
 
 /** Ride clips for the reel carousel, in the order they play best. */
@@ -101,6 +101,9 @@ const GALLERY = [
   m('aerial-adventure'),
   m('tarzan-trek'),
   m('ninja-net'),
+  m('reflex-zone'),
+  m('archers-arena'),
+  m('wild-west'),
 ];
 
 const NAV_ITEMS = [
@@ -109,6 +112,7 @@ const NAV_ITEMS = [
   { to: 'gallery', label: 'Gallery' },
   { to: 'safety', label: 'Safety' },
   { to: 'visit', label: 'Plan Your Visit' },
+  { to: 'enquire', label: 'Enquire' },
 ];
 
 const SAFETY = [
@@ -166,7 +170,7 @@ const AdventurePark = () => {
         video="/Assets/media/hero/adventure.mp4"
         imageAlt="A rider crossing Tyre Trails on the Dream Asia adventure course"
         eyebrow="Adventure Park"
-        title="17 rides that get your heart racing"
+        title="16 rides that get your heart racing"
         highlight="heart racing"
         subtitle={`Rocket Ejector, Zip Rush, Cloud Rider, Tarzan Trek and more — run by trained marshals. Open ${HOURS.opens} to ${HOURS.closes}.`}
         mascot="/Assets/media/site/taro-wave.webp"
@@ -272,6 +276,9 @@ const AdventurePark = () => {
 
       {/* Reviews, guest moments and socials */}
       <ReviewsBand moments={MOMENTS} accent={ACCENT} />
+
+      {/* Booking enquiry */}
+      <EnquirySection kind="park" context="Adventure Park" accent={ACCENT} />
 
       <CtaBand
         image={m('zip-rush')}

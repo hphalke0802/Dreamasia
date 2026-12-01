@@ -39,6 +39,22 @@ export const ATTRACTION_HOURS_LIST = [
 ];
 
 /**
+ * Booking enquiry lines. Weddings and Corporates take enquiries on the events
+ * desk (client instruction, Dec 2026); every other page uses the main number.
+ * `whatsapp` is the number in wa.me form: country code, no plus or spaces.
+ */
+export const EVENTS_PHONE = { display: '+91 95527 86666', href: '+919552786666', whatsapp: '919552786666' };
+export const MAIN_PHONE = { display: '+91 99234 34333', href: '+919923434333', whatsapp: '919923434333' };
+
+/**
+ * Web3Forms access key for emailing enquiry forms to the park's inbox. Empty
+ * means email delivery is off and forms send by WhatsApp only. Create a free
+ * key at web3forms.com with the inbox that should receive enquiries and paste
+ * it here — it is a public key, safe to ship in the page.
+ */
+export const WEB3FORMS_KEY = '';
+
+/**
  * Name, address and phone. NAP consistency across the site, Google Business
  * Profile and directories is a Month 1 deliverable in the SEO proposal, so this
  * is the one place the site states it.

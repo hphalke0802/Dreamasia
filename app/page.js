@@ -7,6 +7,7 @@ import Footer from './Footer/MainContent/page';
 import Maintenance from './Miantenance/page';
 import BookingCircle from './BookingCircle/page';
 import { VisitorHours } from './_ui/Hours';
+import { EnquirySection } from './_ui/EnquiryForm';
 import { NAP, BOOKING_URL, SOCIALS } from './_data/park';
 import {
   PageHero,
@@ -52,7 +53,7 @@ const PARKS = [
   {
     name: 'Adventure Park',
     path: '/AdventurePark',
-    blurb: 'Rocket Ejector, Zip Rush, Tarzan Trek and 14 more.',
+    blurb: 'Rocket Ejector, Zip Rush, Tarzan Trek and 13 more.',
     image: '/Assets/media/tyre-trails.webp',
     color: '#16B88D',
     span: 'lg:col-span-5',
@@ -69,7 +70,7 @@ const PARKS = [
     name: 'Resort of Asia',
     path: '/Hotels',
     blurb: 'Bali villas, Wavy Stay and Palace Courtyard.',
-    image: '/Assets/media/bali-pool-dusk.webp',
+    image: '/Assets/media/bali-villa.webp',
     color: '#FB7900',
     span: 'lg:col-span-6',
   },
@@ -113,11 +114,14 @@ const POPULAR = [
   { title: 'Rocket Ejector', clip: 'rocket-ejector', tag: 'Adventure', path: '/AdventurePark' },
   { title: 'Aqua Thrill Zone', clip: 'aqua-thrill-zone', tag: 'Water Park', path: '/WaterPark' },
   { title: 'Zip Rush', clip: 'zip-rush', tag: 'Adventure', path: '/AdventurePark' },
+  { title: 'Space Rocket', clip: 'space-rocket', tag: 'Amusement', path: '/AmusementPark' },
   { title: 'Wave of Dreams', clip: 'wave-of-dreams', tag: 'Water Park', path: '/WaterPark' },
   { title: 'Multi Mania', clip: 'multi-mania', tag: 'Adventure', path: '/AdventurePark' },
-  { title: 'Aqua Treasure Bay', clip: 'aqua-treasure-bay', tag: 'Water Park', path: '/WaterPark' },
+  { title: 'Wave Swinger', clip: 'wave-swinger', tag: 'Amusement', path: '/AmusementPark' },
+  { title: 'Tower 2', clip: 'tower-two', tag: 'Water Park', path: '/WaterPark' },
   { title: 'Cloud Rider', clip: 'cloud-rider', tag: 'Adventure', path: '/AdventurePark' },
   { title: 'Aqua Drift', clip: 'aqua-drift', tag: 'Water Park', path: '/WaterPark' },
+  { title: 'Pirate Ship', clip: 'pirate-ship', tag: 'Amusement', path: '/AmusementPark' },
 ];
 
 const STATS = [
@@ -130,7 +134,7 @@ const STATS = [
 /** The three stay properties, as described in the client's brochure. */
 const ROOMS = [
   { name: 'Resort of Asia', detail: '5 Bali villas', body: 'Thatched villas with verandahs, lush lawns and a pool.', image: '/Assets/media/bali-villa.webp' },
-  { name: 'Wavy Stay', detail: '21 modern rooms', body: 'Air-conditioned rooms right at the park entrance.', image: '/Assets/media/wavy-theme.webp' },
+  { name: 'Wavy Stay', detail: '21 modern rooms', body: 'Air-conditioned rooms right at the park entrance.', image: '/Assets/media/wavy-room-3.webp' },
   { name: 'Palace Courtyard', detail: '16 rooms & 2 dormitories', body: 'A heritage-style courtyard beside the palace lawn.', image: '/Assets/media/palace-court.webp' },
 ];
 
@@ -881,6 +885,9 @@ const page = () => {
           ))}
         </div>
       </Section>
+
+      {/* Booking enquiry */}
+      <EnquirySection kind="general" accent="#6B1E74" />
 
       <Footer />
     </div>

@@ -6,6 +6,7 @@ import Navbar from '../Navbar/MainContent/page';
 import Footer from '../Footer/MainContent/page';
 import Maintenance from '../Miantenance/page';
 import { PageHero, Section, SectionHeading, CtaButton, Reveal, FeatureVideo } from '../_ui/PageKit';
+import { EnquirySection } from '../_ui/EnquiryForm';
 import { IoPricetagOutline } from 'react-icons/io5';
 import { BOOKING_URL as OFFER_BOOKING_URL } from '../_data/park';
 
@@ -194,6 +195,9 @@ const Offers = () => {
                     </Reveal>
                 </div>
             </Section>
+
+            {/* Booking enquiry */}
+            <EnquirySection kind="general" context="Offers" accent="#FB7900" />
 
             <Footer />
         </div>
