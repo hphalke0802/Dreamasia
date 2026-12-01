@@ -60,7 +60,7 @@ export const WEB3FORMS_KEY = '';
  * scripts/enquiries-sheet.gs). Empty means enquiries are not recorded.
  * Paste the deployment URL that ends in /exec.
  */
-export const ENQUIRY_SHEET_URL = '';
+export const ENQUIRY_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxAeoOa4KYsNNWy-waiuc9lxbatQkpLFqbg15GXYZQbrqdQDli-d9T6r9kajQofLz9wow/exec';
 
 /**
  * Name, address and phone. NAP consistency across the site, Google Business
