@@ -1,12 +1,21 @@
-import { pageMetadata } from '../../../_data/seo';
+import JsonLd from '../../../_ui/JsonLd';
+import { pageMetadata, pageSchema } from '../../../_data/seo';
 
-export const metadata = pageMetadata({
+const PAGE = {
+  key: 'about',
   title: 'About Dream Asia World | Leisure Destination in Nagpur',
   description:
-    'Dream Asia World is a complete leisure destination in Nagpur, Maharashtra — water park, adventure park, amusement park, resort accommodation and destination wedding venues.',
-  path: '/Footer/Components/AboutUs',
-});
+    'Dream Asia World, Tarabodi, Nagpur: a water park, adventure park and amusement park with resort stays and wedding venues, all on one estate.',
+};
 
+export const metadata = pageMetadata(PAGE);
+
+/** Page metadata plus its JSON-LD graph (WebPage, breadcrumb, subject). */
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={pageSchema(PAGE)} />
+      {children}
+    </>
+  );
 }

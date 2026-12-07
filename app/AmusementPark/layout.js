@@ -1,12 +1,21 @@
-import { pageMetadata } from '../_data/seo';
+import JsonLd from '../_ui/JsonLd';
+import { pageMetadata, pageSchema } from '../_data/seo';
 
-export const metadata = pageMetadata({
+const PAGE = {
+  key: 'amusement',
   title: 'Amusement Park in Nagpur | Themed Rides | Dream Asia World',
   description:
     'Themed rides and family attractions at Dream Asia World, Nagpur. Amusement Park open 4:30 PM to 6:00 PM. Ride information, height guidance and ticket booking.',
-  path: '/AmusementPark',
-});
+};
 
+export const metadata = pageMetadata(PAGE);
+
+/** Page metadata plus its JSON-LD graph (WebPage, breadcrumb, subject). */
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={pageSchema(PAGE)} />
+      {children}
+    </>
+  );
 }

@@ -1,12 +1,21 @@
-import { pageMetadata } from '../../../_data/seo';
+import JsonLd from '../../../_ui/JsonLd';
+import { pageMetadata, pageSchema } from '../../../_data/seo';
 
-export const metadata = pageMetadata({
+const PAGE = {
+  key: 'contact',
   title: 'Contact Dream Asia World | Nagpur, Maharashtra',
   description:
     'Contact Dream Asia World, Nagpur. Enquiries for park tickets, resort bookings, weddings and events, school and college visits, and corporate group outings.',
-  path: '/Footer/Components/ContactUs',
-});
+};
 
+export const metadata = pageMetadata(PAGE);
+
+/** Page metadata plus its JSON-LD graph (WebPage, breadcrumb, subject). */
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={pageSchema(PAGE)} />
+      {children}
+    </>
+  );
 }

@@ -484,7 +484,7 @@ const ContactUs = () => {
         </div>
 
         <div className="flex flex-col items-center justify-center mt-10">
-          <h1 className="text-3xl font-extrabold text-center mb-2">How to Reach</h1>
+          <h2 className="text-3xl font-extrabold text-center mb-2">How to Reach</h2>
           <img src={publicAsset('/Assets/webp/dreamasia-logo.webp')}
             className='w-40 h-26 mb-4' />
           <p className="text-center text-lg text-ink-soft">

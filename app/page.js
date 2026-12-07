@@ -8,6 +8,8 @@ import Maintenance from './Miantenance/page';
 import BookingCircle from './BookingCircle/page';
 import { VisitorHours } from './_ui/Hours';
 import { EnquirySection } from './_ui/EnquiryForm';
+import JsonLd from './_ui/JsonLd';
+import { HOME_PAGE, pageSchema } from './_data/seo';
 import { NAP, BOOKING_URL, SOCIALS } from './_data/park';
 import {
   PageHero,
@@ -372,6 +374,8 @@ const page = () => {
 
   return (
     <div className="bg-paper">
+      {/* Home WebPage, breadcrumb and every page as site navigation. */}
+      <JsonLd data={pageSchema(HOME_PAGE)} />
       <Navbar />
       <Maintenance />
       <BookingCircle />

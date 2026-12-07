@@ -18,6 +18,13 @@ export default function robots() {
         allow: '/',
         disallow: ['/Navbar/', '/Footer/MainContent/', '/Miantenance/', '/BookingCircle/'],
       },
+      // AI search and answer engines, named so the intent is explicit: the
+      // GEO goal is for them to read and cite the park's own pages.
+      {
+        userAgent: ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'],
+        allow: '/',
+        disallow: ['/Navbar/', '/Footer/MainContent/', '/Miantenance/', '/BookingCircle/'],
+      },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
