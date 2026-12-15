@@ -23,6 +23,13 @@ const fredoka = Fredoka({
   variable: "--font-fredoka",
 });
 
+/**
+ * Google Tag Manager container. Add Google Analytics, Microsoft Clarity and
+ * any later tags inside GTM, not here. The Meta Pixel below is loaded by the
+ * site itself, so do not add it in GTM as well: visits would count twice.
+ */
+const GTM_ID = "GTM-MVM9SS8H";
+
 export const viewport = {
   width: "device-width",
   initialScale: 1,
@@ -50,6 +57,16 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${fredoka.variable} ${poppins.variable}`}>
       <body className={poppins.className}>
+        {/* Google Tag Manager for browsers without JavaScript */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            title="Google Tag Manager"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-sun focus:px-5 focus:py-3 focus:font-semibold focus:text-grape-deep"
@@ -65,6 +82,11 @@ export default function RootLayout({ children }) {
         {/* Curtain with the next page's name while it loads. */}
         <PageCurtain />
 
+        {/* Google Tag Manager */}
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
+
         {/* ✅ Meta Pixel Code */}
         <Script id="facebook-pixel" strategy="lazyOnload">
           {`
@@ -76,7 +98,7 @@ export default function RootLayout({ children }) {
             t.src=v;s=b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '1493017348515638');
+            fbq('init', '1533953145456302');
             fbq('track', 'PageView');
           `}
         </Script>
@@ -88,7 +110,7 @@ export default function RootLayout({ children }) {
             width="1"
             alt=""
             style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=1493017348515638&ev=PageView&noscript=1"
+            src="https://www.facebook.com/tr?id=1533953145456302&ev=PageView&noscript=1"
           />
         </noscript>
       </body>
