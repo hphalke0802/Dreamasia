@@ -37,6 +37,8 @@ export const metadata = {
   title: { default: HOME_PAGE.title, template: "%s" },
   applicationName: "Dream Asia World",
   category: "travel",
+  // Google Search Console ownership. Keep it: removing it un-verifies the site.
+  verification: { google: "wVZQooKsKkNqtn_xbpNUhDBdJlrxWPE0PFVct_toDpQ" },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   icons: {
     icon: publicAsset("/Assets/dreamasia-logo-square.png"),
