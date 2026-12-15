@@ -189,6 +189,14 @@ const Footer = () => {
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-2 px-5 py-6 text-center text-[13px] text-white/60 sm:flex-row sm:px-8 sm:text-left">
             <p>&copy; {new Date().getFullYear()} Dream Asia World. All Rights Reserved.</p>
+            {/* Plain-text facts and prices: AI assistants find these through links. */}
+            <p className="flex gap-4">
+              {[["Park facts", "/llms.txt"], ["Ticket prices", "/pricing.txt"]].map(([label, href]) => (
+                <a key={href} href={publicAsset(href)} target="_blank" rel="noopener" className="underline-offset-4 hover:text-sun hover:underline">
+                  {label}
+                </a>
+              ))}
+            </p>
             <p>
               Designed &amp; Developed by{" "}
               <a

@@ -11,6 +11,7 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
   display: "swap",
+  variable: "--font-poppins",
 });
 
 // Rounded display face for headings — exposed as a variable so globals.css
@@ -45,7 +46,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={fredoka.variable}>
+    <html lang="en" className={`${fredoka.variable} ${poppins.variable}`}>
       <body className={poppins.className}>
         <a
           href="#main"
@@ -83,6 +84,7 @@ export default function RootLayout({ children }) {
           <img
             height="1"
             width="1"
+            alt=""
             style={{ display: "none" }}
             src="https://www.facebook.com/tr?id=1493017348515638&ev=PageView&noscript=1"
           />

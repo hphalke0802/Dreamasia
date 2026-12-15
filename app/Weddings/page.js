@@ -171,7 +171,7 @@ const Weddings = () => {
         image={m('wedding-hero')}
         video="/Assets/media/hero/weddings.mp4"
         imageAlt="The Palace Courtyard lit up for a wedding reception at Dream Asia"
-        eyebrow="Destination Weddings"
+        eyebrow="Destination weddings in Nagpur"
         title="The beginning of forever"
         highlight="forever"
         subtitle="Haldi by the pool, pheras on the lawn, the reception at the palace — and everyone staying on the same estate."

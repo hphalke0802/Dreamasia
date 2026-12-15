@@ -356,16 +356,20 @@ export function PageHero({
           transition={{ duration: 0.6, ease: EASE }}
           className="flex max-w-4xl flex-col items-center"
         >
-          {eyebrow ? (
-            <div className="flex items-center gap-3 text-white/90">
-              <span className="h-px w-8 bg-sun sm:w-12" aria-hidden="true" />
-              <span className="u-eyebrow text-[12px] sm:text-[13px]">{eyebrow}</span>
-              <span className="h-px w-8 bg-sun sm:w-12" aria-hidden="true" />
-            </div>
-          ) : null}
-
-          <h1 className="u-display mt-5 text-[40px] leading-[1.04] text-white [text-shadow:0_4px_24px_rgba(0,0,0,.35)] sm:text-[60px] md:text-[76px]">
-            <TagText title={title} highlight={highlight} />
+          {/* The small line above is part of the h1: it names the page's subject
+              ("Water Park in Nagpur") where the headline is a slogan. */}
+          <h1 className="flex flex-col items-center">
+            {eyebrow ? (
+              <span className="flex items-center gap-3 text-white/90" style={{ fontFamily: 'var(--font-poppins)' }}>
+                <span className="h-px w-8 bg-sun sm:w-12" aria-hidden="true" />
+                <span className="u-eyebrow text-[12px] sm:text-[13px]">{eyebrow}</span>
+                <span className="sr-only">: </span>
+                <span className="h-px w-8 bg-sun sm:w-12" aria-hidden="true" />
+              </span>
+            ) : null}
+            <span className="mt-5 block text-[40px] leading-[1.04] text-white [text-shadow:0_4px_24px_rgba(0,0,0,.35)] sm:text-[60px] md:text-[76px]">
+              <TagText title={title} highlight={highlight} />
+            </span>
           </h1>
 
           {subtitle ? (
@@ -928,7 +932,6 @@ export function Section({ id, children, className = '', tone = 'default' }) {
 /** Keyboard-accessible accordion as stacked rounded cards. */
 export function Accordion({ items, accent = GRAPE }) {
   const [open, setOpen] = useState(0);
-  const reduce = useReducedMotion();
 
   return (
     <div className="space-y-3">
@@ -961,21 +964,17 @@ export function Accordion({ items, accent = GRAPE }) {
               </span>
             </button>
 
-            <AnimatePresence initial={false}>
-              {isOpen ? (
-                <motion.div
-                  initial={reduce ? false : { height: 0, opacity: 0 }}
-                  animate={reduce ? false : { height: 'auto', opacity: 1 }}
-                  exit={reduce ? false : { height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                  className="overflow-hidden"
-                >
-                  <p className="max-w-2xl px-5 pb-6 text-[15px] leading-[1.75] text-ink-soft sm:px-6 sm:text-[16px]">
-                    {item.a}
-                  </p>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            {/* Answers stay in the HTML when closed, so crawlers and AI agents
+                that run no JavaScript can read them. */}
+            <div
+              className={`grid transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none ${
+                isOpen ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="max-w-2xl px-5 pb-6 text-[15px] leading-[1.75] text-ink-soft sm:px-6 sm:text-[16px]">{item.a}</p>
+              </div>
+            </div>
           </div>
         );
       })}

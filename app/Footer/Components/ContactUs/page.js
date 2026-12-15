@@ -486,6 +486,7 @@ const ContactUs = () => {
         <div className="flex flex-col items-center justify-center mt-10">
           <h2 className="text-3xl font-extrabold text-center mb-2">How to Reach</h2>
           <img src={publicAsset('/Assets/webp/dreamasia-logo.webp')}
+            alt='Dream Asia World'
             className='w-40 h-26 mb-4' />
           <p className="text-center text-lg text-ink-soft">
             Visit Maharashtra's biggest water and amusement park!

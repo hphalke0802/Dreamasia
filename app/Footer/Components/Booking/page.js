@@ -37,12 +37,12 @@ const Booking = () => {
         <div className='max-w-7xl mx-auto shadow-xl rounded-xl bg-white p-6 mb-10'>
           <h2 className='text-2xl font-bold mb-4'>Booking <span className='text-[#5972D8]'>Terms</span> & <span className='text-[#5972D8]'>Conditions</span> for Dreamasia</h2>
           <p className='mb-4'>
-            This document outlines the terms and conditions (T&C) governing the use of cashless transactions at Dreamesia. By entering the waterpark and using our cashless system, you agree to be bound by these T&C.
+            This document outlines the terms and conditions (T&C) governing the use of cashless transactions at Dream Asia World. By entering the waterpark and using our cashless system, you agree to be bound by these T&C.
           </p>
 
           <h2 className='text-xl font-bold mt-6 mb-2 text-[#1994D7]'>Cashless System Overview</h2>
           <p className='mb-4'>
-            Dreamesia operates a cashless system for all transactions within the park. This means you will not be able to use cash for food, beverages, merchandise, or other purchases.
+            Dream Asia World operates a cashless system for all transactions within the park. This means you will not be able to use cash for food, beverages, merchandise, or other purchases.
           </p>
 
           <h2 className='text-xl font-bold mt-6 mb-2 text-[#1994D7]'>FUN CARD, Wristbands and Payment Methods</h2>
@@ -67,18 +67,18 @@ const Booking = () => {
 
           <h2 className='text-xl font-bold mt-6 mb-2 text-[#1994D7]'>Refunds and Lost Fun Card</h2>
           <p className='mb-4'>
-            Refunds for unused funds on your Fun card can be obtained at the Guest Services desk upon exiting the park or you can reuse the amount on card in your next visit within one year for your visit at Dreamesia. Please present your photo ID and the original Fun card.
+            Refunds for unused funds on your Fun card can be obtained at the Guest Services desk upon exiting the park or you can reuse the amount on card in your next visit within one year for your visit at Dream Asia World. Please present your photo ID and the original Fun card.
             Lost or damaged Fun card/ wristbands will be replaced for a fee. Any remaining balance on the lost Fun card/ wristband will be transferred to the new one.
           </p>
 
           <h2 className='text-xl font-bold mt-6 mb-2 text-[#1994D7]'>Security and Privacy</h2>
           <p className='mb-4'>
-            Dreamesia takes your privacy and security seriously. We use industry-standard security measures to protect your personal and financial information. Please refer to our Privacy Policy for more details.
+            Dream Asia World takes your privacy and security seriously. We use industry-standard security measures to protect your personal and financial information. Please refer to our Privacy Policy for more details.
           </p>
 
           <h2 className='text-xl font-bold mt-6 mb-2 text-[#1994D7]'>Disclaimer</h2>
           <p className='mb-4'>
-            Dreamesia is not responsible for any lost, stolen, or damaged wristbands. We are also not responsible for any technical malfunctions that may occur with the cashless system.
+            Dream Asia World is not responsible for any lost, stolen, or damaged wristbands. We are also not responsible for any technical malfunctions that may occur with the cashless system.
           </p>
 
           <h2 className='text-xl font-bold mt-6 mb-2 text-[#1994D7]'>Governing Law</h2>
@@ -88,7 +88,7 @@ const Booking = () => {
 
           <h2 className='text-xl font-bold mt-6 mb-2 text-[#1994D7]'>Amendments</h2>
           <p className='mb-4'>
-            Dreamesia reserves the right to amend these T&C at any time. We will post any changes on our website and at the park entrance.
+            Dream Asia World reserves the right to amend these T&C at any time. We will post any changes on our website and at the park entrance.
           </p>
 
           <h2 className='text-xl font-bold mt-6 mb-2 text-[#1994D7]'>Contact Us</h2>

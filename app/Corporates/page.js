@@ -173,7 +173,7 @@ const Corporates = () => {
         image={m('aerial-adventure')}
         video="/Assets/media/hero/corporates.mp4"
         imageAlt="The Dream Asia adventure course and lawns, from the air"
-        eyebrow="Corporate & Group Bookings"
+        eyebrow="Corporate & group outings in Nagpur"
         title="Bring the whole team"
         subtitle="Offsites, college fests, school trips and large group days. Activities, catering, conference space and accommodation on one estate, run by one coordinator."
         accent={ACCENT}

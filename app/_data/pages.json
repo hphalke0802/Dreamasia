@@ -1,19 +1,19 @@
 {
-  "_comment": "One entry per indexable page. Read by app/_data/seo.js (metadata, breadcrumbs, structured data), app/sitemap.js, app/llms.txt and scripts/build-og.js (social cards at /Assets/og/<key>.jpg, built from the page's hero photo).",
+  "_comment": "One entry per indexable page. Read by app/_data/seo.js (metadata, breadcrumbs, structured data), app/sitemap.js, app/llms.txt and scripts/build-og.js (social cards at /Assets/og/<key>.jpg, built from the page's hero photo). `updated` is the date the page's content last changed in substance; it feeds the sitemap, so change it only then.",
   "pages": [
-    { "key": "home", "path": "/", "name": "Home", "photo": "entrance-hero", "card": "Dream Asia World", "cardSub": "Water park, adventure park, amusement park, resort and weddings", "priority": 1.0, "freq": "weekly" },
-    { "key": "water", "path": "/WaterPark", "name": "Water Park", "photo": "water-hero", "card": "Water Park", "cardSub": "Wave pool, two slide towers, lazy river and splash zones", "priority": 0.9, "freq": "monthly" },
-    { "key": "adventure", "path": "/AdventurePark", "name": "Adventure Park", "photo": "adventure-hero", "card": "Adventure Park", "cardSub": "16 rides: Rocket Ejector, Zip Rush, rope courses and more", "priority": 0.9, "freq": "monthly" },
-    { "key": "amusement", "path": "/AmusementPark", "name": "Amusement Park", "photo": "amuse-hero", "card": "Amusement Park", "cardSub": "Thrill, family and kids rides in themed Asian gardens", "priority": 0.9, "freq": "monthly" },
-    { "key": "stays", "path": "/Hotels", "name": "Resort of Asia", "photo": "bali-villa", "card": "Resort of Asia", "cardSub": "Bali villas, Wavy Stay and Palace Courtyard rooms", "priority": 0.9, "freq": "monthly" },
-    { "key": "weddings", "path": "/Weddings", "name": "Destination Weddings", "photo": "wedding-hero", "card": "Destination Weddings", "cardSub": "Palace Courtyard, Resort of Asia and Wavy Stay venues", "priority": 0.9, "freq": "monthly" },
-    { "key": "corporates", "path": "/Corporates", "name": "Corporates & Groups", "photo": "aerial-tents", "card": "Corporate & Group Outings", "cardSub": "Offsites, school trips and college groups", "priority": 0.8, "freq": "monthly" },
-    { "key": "offers", "path": "/Offers", "name": "Offers", "photo": "aerial-slide-tower", "card": "Offers & Packages", "cardSub": "Current deals, combos and group offers", "priority": 0.7, "freq": "weekly" },
-    { "key": "about", "path": "/Footer/Components/AboutUs", "name": "About Us", "photo": "aerial-park", "card": "About Dream Asia World", "cardSub": "Nagpur's leisure destination, every corner a new Asia", "priority": 0.6, "freq": "yearly" },
-    { "key": "contact", "path": "/Footer/Components/ContactUs", "name": "Contact Us", "photo": "entrance-aerial", "card": "Contact Dream Asia World", "cardSub": "Tarabodi, Nagpur. Calls, WhatsApp and directions", "priority": 0.7, "freq": "yearly" },
-    { "key": "booking", "path": "/Footer/Components/Booking", "name": "Cashless Terms", "photo": "ticket-counter", "card": "Cashless & FUN CARD Terms", "cardSub": "Payments, top-ups and refunds inside the park", "priority": 0.3, "freq": "yearly" },
-    { "key": "privacy", "path": "/Footer/Components/PrivacyPolicy", "name": "Privacy Policy", "photo": "entrance-day", "card": "Privacy Policy", "cardSub": "How Dream Asia World handles your information", "priority": 0.2, "freq": "yearly" },
-    { "key": "refund", "path": "/Footer/Components/Refund", "name": "Refund & Cancellation", "photo": "entrance-day", "card": "Refund & Cancellation", "cardSub": "Refunds, cancellations and date changes", "priority": 0.2, "freq": "yearly" },
-    { "key": "lost", "path": "/LostItemsReport", "name": "Lost & Found", "photo": "plaza-1", "card": "Lost & Found", "cardSub": "Report an item lost during your visit", "priority": 0.3, "freq": "yearly" }
+    {"key": "home", "path": "/", "name": "Home", "photo": "entrance-hero", "card": "Dream Asia World", "cardSub": "Water park, adventure park, amusement park, resort and weddings", "updated": "2026-12-16"},
+    {"key": "water", "path": "/WaterPark", "name": "Water Park", "photo": "water-hero", "card": "Water Park", "cardSub": "Wave pool, two slide towers, lazy river and splash zones", "updated": "2026-12-01"},
+    {"key": "adventure", "path": "/AdventurePark", "name": "Adventure Park", "photo": "adventure-hero", "card": "Adventure Park", "cardSub": "16 rides: Rocket Ejector, Zip Rush, rope courses and more", "updated": "2026-12-01"},
+    {"key": "amusement", "path": "/AmusementPark", "name": "Amusement Park", "photo": "amuse-hero", "card": "Amusement Park", "cardSub": "Thrill, family and kids rides in themed Asian gardens", "updated": "2026-12-01"},
+    {"key": "stays", "path": "/Hotels", "name": "Resort of Asia", "photo": "bali-villa", "card": "Resort of Asia", "cardSub": "Bali villas, Wavy Stay and Palace Courtyard rooms", "updated": "2026-12-01"},
+    {"key": "weddings", "path": "/Weddings", "name": "Destination Weddings", "photo": "wedding-hero", "card": "Destination Weddings", "cardSub": "Palace Courtyard, Resort of Asia and Wavy Stay venues", "updated": "2026-12-01"},
+    {"key": "corporates", "path": "/Corporates", "name": "Corporates & Groups", "photo": "aerial-tents", "card": "Corporate & Group Outings", "cardSub": "Offsites, school trips and college groups", "updated": "2026-12-01"},
+    {"key": "offers", "path": "/Offers", "name": "Offers", "photo": "aerial-slide-tower", "card": "Offers & Packages", "cardSub": "Current deals, combos and group offers", "updated": "2026-12-01"},
+    {"key": "about", "path": "/Footer/Components/AboutUs", "name": "About Us", "photo": "aerial-park", "card": "About Dream Asia World", "cardSub": "Nagpur's leisure destination, every corner a new Asia", "updated": "2026-12-01"},
+    {"key": "contact", "path": "/Footer/Components/ContactUs", "name": "Contact Us", "photo": "entrance-aerial", "card": "Contact Dream Asia World", "cardSub": "Tarabodi, Nagpur. Calls, WhatsApp and directions", "updated": "2026-12-01"},
+    {"key": "booking", "path": "/Footer/Components/Booking", "name": "Cashless Terms", "photo": "ticket-counter", "card": "Cashless & FUN CARD Terms", "cardSub": "Payments, top-ups and refunds inside the park", "updated": "2026-12-01"},
+    {"key": "privacy", "path": "/Footer/Components/PrivacyPolicy", "name": "Privacy Policy", "photo": "entrance-day", "card": "Privacy Policy", "cardSub": "How Dream Asia World handles your information", "updated": "2026-12-16"},
+    {"key": "refund", "path": "/Footer/Components/Refund", "name": "Refund & Cancellation", "photo": "entrance-day", "card": "Refund & Cancellation", "cardSub": "Refunds, cancellations and date changes", "updated": "2026-12-16"},
+    {"key": "lost", "path": "/LostItemsReport", "name": "Lost & Found", "photo": "plaza-1", "card": "Lost & Found", "cardSub": "Report an item lost during your visit", "updated": "2026-11-12"}
   ]
 }

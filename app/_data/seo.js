@@ -22,7 +22,7 @@
  * exports pageMetadata() and renders pageSchema().
  */
 
-import { SITE_URL, NAP, PARK_HOURS, ATTRACTION_HOURS, MAIN_PHONE, EVENTS_PHONE, SOCIALS } from './park';
+import { SITE_URL, NAP, PARK_HOURS, ATTRACTION_HOURS, TICKET_PRICES, BOOKING_URL, MAIN_PHONE, EVENTS_PHONE, SOCIALS } from './park';
 import pagesData from './pages.json';
 
 const { pages } = pagesData;
@@ -30,7 +30,6 @@ const { pages } = pagesData;
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
 const LOGO = `${SITE_URL}/Assets/dreamasia-logo.png`;
-const OPEN_DAYS = ['Monday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']; // closed on Tuesdays
 
 export const PAGES = Object.fromEntries(pages.map((p) => [p.key, p]));
 
@@ -62,7 +61,8 @@ export function pageMetadata({ key, title, description }) {
   return {
     title,
     description,
-    alternates: { canonical: url },
+    // llms.txt is linked from every page: agents follow links, they rarely guess paths.
+    alternates: { canonical: url, types: { 'text/plain': [{ url: `${SITE_URL}/llms.txt`, title: 'Dream Asia World facts for AI assistants' }] } },
     openGraph: {
       title,
       description,
@@ -92,7 +92,7 @@ const address = () => ({
 
 const geo = () => ({ '@type': 'GeoCoordinates', latitude: NAP.geo.latitude, longitude: NAP.geo.longitude });
 
-const hours = (opens, closes) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: OPEN_DAYS, opens, closes });
+const hours = (opens, closes) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: PARK_HOURS.days, opens, closes });
 
 /** The park as an entity: the node every page links to. */
 export function organizationNode() {
@@ -115,6 +115,13 @@ export function organizationNode() {
     email: NAP.email,
     priceRange: '₹799–₹999',
     currenciesAccepted: 'INR',
+    makesOffer: Object.values(TICKET_PRICES).map((t) => ({
+      '@type': 'Offer',
+      name: `${t.name} park ticket (${t.who})`,
+      price: t.price,
+      priceCurrency: 'INR',
+      url: BOOKING_URL,
+    })),
     areaServed: { '@type': 'City', name: 'Nagpur' },
     contactPoint: [
       {
@@ -123,7 +130,6 @@ export function organizationNode() {
         telephone: MAIN_PHONE.display,
         email: NAP.email,
         areaServed: 'IN',
-        availableLanguage: ['English', 'Hindi', 'Marathi'],
       },
       {
         '@type': 'ContactPoint',
@@ -131,7 +137,6 @@ export function organizationNode() {
         name: 'Weddings, corporate and group bookings',
         telephone: EVENTS_PHONE.display,
         areaServed: 'IN',
-        availableLanguage: ['English', 'Hindi', 'Marathi'],
       },
     ],
     openingHoursSpecification: [hours(PARK_HOURS.schema.opens, PARK_HOURS.schema.closes)],
@@ -224,7 +229,7 @@ function subjectNodes(page, description) {
           geo: geo(),
           telephone: MAIN_PHONE.display,
           containedInPlace: { '@id': ORG_ID },
-          amenityFeature: ['Swimming pool', 'Air-conditioned rooms', 'Lawns', 'Restaurant (FoodAsia)'].map((name) => ({
+          amenityFeature: ['Swimming pool', 'Air-conditioned rooms', 'Lawns', 'Multi-cuisine restaurant'].map((name) => ({
             '@type': 'LocationFeatureSpecification',
             name,
             value: true,

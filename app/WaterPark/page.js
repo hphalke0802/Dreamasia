@@ -175,7 +175,7 @@ const WaterPark = () => {
         image={m('water-hero')}
         video="/Assets/media/hero/water.mp4"
         imageAlt="The pirate ship and splash rings at Aqua Treasure Bay, Dream Asia water park"
-        eyebrow="Water Park"
+        eyebrow="Water Park in Nagpur"
         title="Make a splash in five zones"
         highlight="splash"
         subtitle={`Wave pool, rain dance, lazy river, a pirate-ship splash pool and two slide towers. Open ${HOURS.opens} to ${HOURS.closes}.`}

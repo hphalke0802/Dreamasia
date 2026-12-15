@@ -144,7 +144,7 @@ const AmusementPark = () => {
         image={m('amuse-hero')}
         video="/Assets/media/hero/amusement.mp4"
         imageAlt="The giant wave swinger at the Dream Asia amusement park"
-        eyebrow="Amusement Park"
+        eyebrow="Amusement Park in Nagpur"
         title="End the day on a high"
         highlight="a high"
         subtitle={`Thrill rides, family rides and live shows to close out your dream day. Open ${HOURS.opens} to ${HOURS.closes}.`}

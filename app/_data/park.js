@@ -12,7 +12,9 @@
 
 /** Overall gate hours, per the website brief. */
 export const PARK_HOURS = {
-  label: 'Park open',
+  label: 'Open every day',
+  /** Open all week, Tuesdays included (confirmed by the client, Dec 2026). */
+  days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
   opens: '10:00 AM',
   closes: '6:00 PM',
   /** ISO times for structured data. */
@@ -37,6 +39,14 @@ export const ATTRACTION_HOURS_LIST = [
   ATTRACTION_HOURS.adventurePark,
   ATTRACTION_HOURS.amusementPark,
 ];
+
+/** Park ticket prices in rupees: ticket cards, FAQ, schema, llms.txt and pricing.txt all read these. */
+export const TICKET_PRICES = {
+  child: { name: 'Kool Kid', who: 'Child', price: 799 },
+  adult: { name: 'Awesome Adult', who: 'Adult', price: 999 },
+  senior: { name: 'Super Senior', who: 'Senior citizen', price: 799 },
+};
+export const FREE_ENTRY = 'Free entry below 3.3 feet in height';
 
 /**
  * Booking enquiry lines. Weddings and Corporates take enquiries on the events

@@ -62,7 +62,7 @@ const PrivacyPolicy = () => {
 
           <h2 className='text-xl font-bold mt-6 mb-2 text-[#1994D7]'>Contact Us:</h2>
           <p className='mb-4'>
-            If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us at contactus@dreamesia.com.
+            If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us at support@dreamasiaworld.com.
             By using our services, you consent to the collection and use of your information as outlined in this Privacy Policy. It is important to review this policy periodically for any updates or changes. Last updated: [Insert Date].
           </p>
         </div>

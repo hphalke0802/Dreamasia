@@ -177,7 +177,7 @@ const Stays = () => {
         image={m('aerial-resort-dusk')}
         video="/Assets/media/hero/stays.mp4"
         imageAlt="The Resort of Asia pool and villas at dusk, from the air"
-        eyebrow="Stays"
+        eyebrow="Resort stays near Nagpur"
         title="Three ways to stay the night"
         highlight="stay the night"
         subtitle="Bali villas, modern rooms and a palace courtyard — all on the Dream Asia estate, steps from the park."

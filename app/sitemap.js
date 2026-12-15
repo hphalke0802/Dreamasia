@@ -5,20 +5,14 @@ import { pageUrl } from './_data/seo';
 export const dynamic = 'force-static';
 
 /**
- * Generated to sitemap.xml at build time from app/_data/pages.json, the same
- * list the metadata and breadcrumbs use. URLs carry the trailing slash so they
- * match each page's canonical exactly. Priorities reflect commercial intent:
- * the parks, stays and weddings above the policy pages.
+ * sitemap.xml, from the same page list as the metadata and breadcrumbs. URLs
+ * match each canonical exactly. lastmod is the page's real content date, not
+ * the build date: Google ignores a sitemap whose dates change on every build.
  */
-const { pages } = pagesData;
-
 export default function sitemap() {
-  const now = new Date();
-  return pages.map((page) => ({
+  return pagesData.pages.map((page) => ({
     url: pageUrl(page.path),
-    lastModified: now,
-    changeFrequency: page.freq,
-    priority: page.priority,
+    lastModified: page.updated,
     images: [`${pageUrl('/')}Assets/og/${page.key}.jpg`],
   }));
 }

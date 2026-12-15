@@ -9,8 +9,9 @@ import BookingCircle from './BookingCircle/page';
 import { VisitorHours } from './_ui/Hours';
 import { EnquirySection } from './_ui/EnquiryForm';
 import JsonLd from './_ui/JsonLd';
-import { HOME_PAGE, pageSchema } from './_data/seo';
-import { NAP, BOOKING_URL, SOCIALS } from './_data/park';
+import { HOME_PAGE, faqSchema, pageSchema } from './_data/seo';
+import { NAP, BOOKING_URL, SOCIALS, TICKET_PRICES, FREE_ENTRY } from './_data/park';
+import { PARKS_TABLE, VISIT_FAQS } from './_data/visit';
 import {
   PageHero,
   Marquee,
@@ -28,6 +29,7 @@ import {
   thumb,
   GuestGallery,
   ReviewsBand,
+  Accordion,
 } from './_ui/PageKit';
 import {
   IoArrowForward,
@@ -88,23 +90,23 @@ const PARKS = [
 
 const TICKETS = [
   {
-    name: 'Kool Kid',
-    price: '₹799',
+    name: TICKET_PRICES.child.name,
+    price: `₹${TICKET_PRICES.child.price}`,
     image: '/Assets/media/site/ticket-kid.webp',
     color: '#FB7900',
-    perks: ['Wavy Wonders & Active Adventure', 'Free entry below 3.3 feet in height', 'Cancellation up to 3 days before arrival'],
+    perks: ['Wavy Wonders & Active Adventure', FREE_ENTRY, 'Cancellation up to 3 days before arrival'],
   },
   {
-    name: 'Awesome Adult',
-    price: '₹999',
+    name: TICKET_PRICES.adult.name,
+    price: `₹${TICKET_PRICES.adult.price}`,
     image: '/Assets/media/site/ticket-adult.webp',
     color: '#CE0E62',
     featured: true,
     perks: ['Wavy Wonders & Active Adventure', 'Stag entry not allowed', 'A high-quality experience at Dream Asia Parks'],
   },
   {
-    name: 'Super Senior',
-    price: '₹799',
+    name: TICKET_PRICES.senior.name,
+    price: `₹${TICKET_PRICES.senior.price}`,
     image: '/Assets/media/site/ticket-senior.webp',
     color: '#08AFC0',
     perks: ['Wavy Wonders & Active Adventure', 'Stag entry not allowed', 'Cancellation up to 3 days before arrival'],
@@ -385,10 +387,10 @@ const page = () => {
         image="/Assets/media/entrance-hero.webp"
         video="/Assets/media/hero/home.mp4"
         imageAlt="The Dream Asia castle gate, photographed from the air"
-        eyebrow="Nagpur's favourite holiday destination"
+        eyebrow="Water park, amusement park & resort in Nagpur"
         title="Step into a world of dreams"
         highlight="dreams"
-        subtitle="A water park, adventure park, amusement park and resort — all on one estate, with every corner a new Asia."
+        subtitle="Dream Asia World is a water park, adventure park and amusement park with resort stays, all on one estate at Tarabodi, Nagpur. Open every day, 10:00 AM to 6:00 PM."
         mascot="/Assets/media/site/taro-miko.webp"
       >
         <CtaButton href={BOOKING_URL}>Book Tickets</CtaButton>
@@ -887,6 +889,49 @@ const page = () => {
               </span>
             </a>
           ))}
+        </div>
+      </Section>
+
+      {/* ============ PLAN YOUR VISIT: parks compared, then the common questions ============ */}
+      <Section id="visit" tone="white">
+        <JsonLd data={faqSchema(VISIT_FAQS)} />
+        <SectionHeading
+          eyebrow="Plan your visit"
+          title="Three parks in one day"
+          highlight="one day"
+          lead="The parks open one after another, so start with the water and finish on the evening rides."
+        />
+
+        <div className="overflow-hidden rounded-[var(--radius-card)] ring-1 ring-hairline">
+          {/* On phones each row stacks: park and timings, then what is inside. */}
+          <table className="block w-full border-collapse sm:table text-left text-[15px] leading-relaxed">
+            <caption className="sr-only">Dream Asia World parks: timings and what is inside each</caption>
+            <thead className="hidden bg-grape-deep text-white sm:table-header-group">
+              <tr>
+                <th scope="col" className="px-5 py-4 font-semibold">Park</th>
+                <th scope="col" className="px-5 py-4 font-semibold">Timings</th>
+                <th scope="col" className="px-5 py-4 font-semibold">What is inside</th>
+              </tr>
+            </thead>
+            <tbody className="block sm:table-row-group">
+              {PARKS_TABLE.map((park) => (
+                <tr key={park.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-hairline px-5 py-4 first:border-t-0 sm:table-row sm:p-0">
+                  <th scope="row" className="whitespace-nowrap font-semibold sm:px-5 sm:py-4">
+                    <Link href={park.path} className="text-grape underline decoration-grape/30 underline-offset-4 hover:decoration-grape">
+                      {park.name}
+                    </Link>
+                  </th>
+                  <td className="whitespace-nowrap tabular-nums text-ink sm:px-5 sm:py-4">{park.hours}</td>
+                  <td className="w-full text-ink-soft sm:w-auto sm:px-5 sm:py-4">{park.inside}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-14">
+          <h3 className="u-display mb-6 text-[26px] leading-tight text-ink sm:text-[32px]">Questions before you come</h3>
+          <Accordion items={VISIT_FAQS} />
         </div>
       </Section>
 

@@ -163,6 +163,7 @@ export default function PageCurtain() {
       if (raw.startsWith('#') || /^(mailto|tel|sms|whatsapp):/i.test(raw)) return;
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin) return;
+      if (/\.[a-z0-9]+$/i.test(url.pathname)) return; // a file, not a page
       if (clean(url.pathname) === clean(window.location.pathname)) return; // hash on this page
       e.preventDefault();
       go(url.href);

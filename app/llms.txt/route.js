@@ -5,7 +5,8 @@
  * page. Built at export time from the same data the pages use (park.js,
  * pages.json), so it cannot drift from the site.
  */
-import { NAP, PARK_HOURS, ATTRACTION_HOURS_LIST, MAIN_PHONE, EVENTS_PHONE, BOOKING_URL, SOCIALS } from '../_data/park';
+import { NAP, PARK_HOURS, ATTRACTION_HOURS_LIST, TICKET_PRICES, FREE_ENTRY, MAIN_PHONE, EVENTS_PHONE, BOOKING_URL, SOCIALS } from '../_data/park';
+import { VISIT_FAQS } from '../_data/visit';
 import pagesData from '../_data/pages.json';
 import { pageUrl } from '../_data/seo';
 
@@ -26,10 +27,10 @@ export function GET() {
 ## Key facts
 
 - Address: ${NAP.addressLine} (${NAP.district} District, Maharashtra, India). Map: ${NAP.mapUrl}
-- Park hours: ${PARK_HOURS.opens} to ${PARK_HOURS.closes}. Closed on Tuesdays.
+- Park hours: ${PARK_HOURS.opens} to ${PARK_HOURS.closes}. Open every day of the week, Tuesdays included.
 ${ATTRACTION_HOURS_LIST.map((a) => `- ${a.name}: ${a.opens} to ${a.closes}`).join('\n')}
 - The three parks run in sequence through the day, so one visit can take in all three.
-- Tickets (Wavy Wonders & Active Adventure): Kool Kid ₹799, Awesome Adult ₹999, Super Senior ₹799. Free entry for children below 3.3 feet.
+- Tickets: ${Object.values(TICKET_PRICES).map((t) => `${t.name} (${t.who}) ₹${t.price}`).join(', ')}. ${FREE_ENTRY}. Price list: ${pageUrl('/').replace(/\/$/, '')}/pricing.txt
 - Book tickets online: ${BOOKING_URL}
 - Phone (tickets, stays, general): ${MAIN_PHONE.display}
 - Phone (weddings, corporate and group bookings): ${EVENTS_PHONE.display}
@@ -41,6 +42,10 @@ ${ATTRACTION_HOURS_LIST.map((a) => `- ${a.name}: ${a.opens} to ${a.closes}`).joi
 - Resort of Asia: 5 thatched Bali-style villas with verandahs, lawns and a swimming pool.
 - Wavy Stay: 21 modern air-conditioned rooms at the park entrance.
 - Palace Courtyard: 16 rooms and 2 dormitories around a heritage-style courtyard beside the palace lawn.
+
+## Common questions
+
+${VISIT_FAQS.map((f) => `- ${f.q} ${f.a}`).join('\n')}
 
 ## Pages
 

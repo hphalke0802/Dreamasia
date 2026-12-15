@@ -2,11 +2,11 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { publicAsset } from "@/lib/publicAsset";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { BOOKING_URL } from "../../_data/park";
-import { navigate } from "../../_ui/PageCurtain";
 import {
   IoMenu,
   IoClose,
@@ -72,9 +72,14 @@ const normalise = (path) => (path || "/").replace(/\/+$/, "") || "/";
 const NavButton = ({ item, active, children, ...rest }) => {
   const Icon = item.icon;
 
+  // Destinations are real links, so search engines and AI agents can follow the
+  // menu without JavaScript; PageCurtain picks up the click. "More" is a button.
+  const Tag = item.path ? Link : "button";
+  const tagProps = item.path ? { href: item.path, prefetch: false } : { type: "button" };
+
   return (
-    <button
-      type="button"
+    <Tag
+      {...tagProps}
       aria-current={active ? "page" : undefined}
       className="group relative flex min-h-[64px] min-w-[64px] cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-0 bg-transparent px-2 py-1.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-4 xl:px-3"
       style={{ ["--tw-ring-color"]: `${item.color}40` }}
@@ -107,7 +112,7 @@ const NavButton = ({ item, active, children, ...rest }) => {
           aria-hidden="true"
         />
       ) : null}
-    </button>
+    </Tag>
   );
 };
 
@@ -209,16 +214,9 @@ const Navbar = () => {
     return () => document.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const handleNavigation = (item) => {
+  const closeMenus = () => {
     setMenuOpen(false);
     setMoreOpen(false);
-
-    if (item.external) {
-      window.location.href = item.path;
-      return;
-    }
-
-    navigate(item.path);
   };
 
   return (
@@ -230,9 +228,9 @@ const Navbar = () => {
     >
       <div className="mx-auto flex min-h-[68px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6 lg:min-h-[84px] lg:gap-4">
         {/* Logo */}
-        <button
-          type="button"
-          onClick={() => navigate("/")}
+        <Link
+          href="/"
+          prefetch={false}
           className="flex shrink-0 cursor-pointer items-center rounded-lg border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offset-2"
           style={{ ["--tw-ring-color"]: `${BRAND}55` }}
           aria-label="Dream Asia home"
@@ -244,12 +242,12 @@ const Navbar = () => {
             height={297}
             className="h-auto w-[112px] object-contain sm:w-[130px] lg:w-[150px]"
           />
-        </button>
+        </Link>
 
         {/* Desktop */}
         <nav className="hidden flex-1 items-center justify-center gap-0.5 lg:flex xl:gap-1" aria-label="Main">
           {primaryItems.map((item) => (
-            <NavButton key={item.name} item={item} active={isActive(item)} onClick={() => handleNavigation(item)} />
+            <NavButton key={item.name} item={item} active={isActive(item)} onClick={closeMenus} />
           ))}
 
           {moreItems.length ? (
@@ -283,9 +281,10 @@ const Navbar = () => {
 
                       return (
                         <li key={item.name}>
-                          <button
-                            type="button"
-                            onClick={() => handleNavigation(item)}
+                          <Link
+                            href={item.path}
+                            prefetch={false}
+                            onClick={closeMenus}
                             aria-current={active ? "page" : undefined}
                             className="flex min-h-[48px] w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-semibold text-ink transition-colors duration-150 hover:bg-paper-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-grape/40"
                           >
@@ -300,7 +299,7 @@ const Navbar = () => {
                               <Icon />
                             </span>
                             {item.name}
-                          </button>
+                          </Link>
                         </li>
                       );
                     })}
@@ -361,12 +360,10 @@ const Navbar = () => {
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex min-h-[68px] items-center justify-between bg-white px-4 shadow-[0_1px_0_0_#eadfd3]">
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  navigate("/");
-                }}
+              <Link
+                href="/"
+                prefetch={false}
+                onClick={closeMenus}
                 className="border-0 bg-transparent p-0"
                 aria-label="Dream Asia home"
               >
@@ -375,7 +372,7 @@ const Navbar = () => {
                   alt="Dream Asia"
                   className="h-auto w-[120px] object-contain"
                 />
-              </button>
+              </Link>
 
               <button
                 type="button"
@@ -395,15 +392,18 @@ const Navbar = () => {
                   const Icon = item.icon;
 
                   return (
-                    <motion.button
+                    <motion.div
                       key={item.name}
-                      type="button"
-                      onClick={() => handleNavigation(item)}
-                      aria-current={active ? "page" : undefined}
                       initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                       animate={reduceMotion ? false : { opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.03, duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                      className={`flex min-h-[96px] cursor-pointer flex-col items-start justify-between gap-3 rounded-2xl border-0 p-4 text-left ${
+                    >
+                    <Link
+                      href={item.path}
+                      prefetch={false}
+                      onClick={closeMenus}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex h-full min-h-[96px] cursor-pointer flex-col items-start justify-between gap-3 rounded-2xl border-0 p-4 text-left ${
                         active ? "ring-2" : "ring-1 ring-hairline"
                       }`}
                       style={{
@@ -419,7 +419,8 @@ const Navbar = () => {
                         <Icon />
                       </span>
                       <span className="u-display text-[16px] leading-tight text-ink">{item.name}</span>
-                    </motion.button>
+                    </Link>
+                    </motion.div>
                   );
                 })}
               </nav>

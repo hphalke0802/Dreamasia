@@ -169,7 +169,7 @@ const AdventurePark = () => {
         image={m('adventure-hero')}
         video="/Assets/media/hero/adventure.mp4"
         imageAlt="A rider crossing Tyre Trails on the Dream Asia adventure course"
-        eyebrow="Adventure Park"
+        eyebrow="Adventure Park in Nagpur"
         title="16 rides that get your heart racing"
         highlight="heart racing"
         subtitle={`Rocket Ejector, Zip Rush, Cloud Rider, Tarzan Trek and more — run by trained marshals. Open ${HOURS.opens} to ${HOURS.closes}.`}

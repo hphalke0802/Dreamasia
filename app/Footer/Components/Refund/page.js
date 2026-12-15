@@ -43,7 +43,7 @@ const Refund = () => {
           <p className='mb-4'>No refunds are admissible on cancellation or alteration of vehicle bookings.</p>
           <p className='mb-4'>Please note that the Park tickets are issued only for the date as mentioned thereon. These tickets cannot be used on any other date and no refunds shall be given for unused tickets.</p>
           <p className='mb-4'>Similarly, no chargeback is permissible on unused tickets.</p>
-          <p className='mb-4'>Request for visit date change will have to be intimated at least 48 hours prior to the date booked for. Charges for the same will be onwards of Rs. 199* for Waterpark/Adventure Park (plus applicable taxes). For more details, reach out to us on 040 – xxxxxxxx or email us at contactus@dreamesia.com.</p>
+          <p className='mb-4'>Request for visit date change will have to be intimated at least 48 hours prior to the date booked for. Charges for the same will be onwards of Rs. 199* for Waterpark/Adventure Park (plus applicable taxes). For more details, reach out to us on +91 99234 34333 or email us at support@dreamasiaworld.com.</p>
         </div>
       </div>
 
