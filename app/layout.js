@@ -6,6 +6,7 @@ import { SITE_URL } from "./_data/park";
 import { HOME_PAGE, pageMetadata, siteSchema } from "./_data/seo";
 import JsonLd from "./_ui/JsonLd";
 import PageCurtain from "./_ui/PageCurtain";
+import Tracking from "./_ui/Tracking";
 
 const poppins = Poppins({
   weight: ["400", "500", "600", "700", "800"],
@@ -87,21 +88,23 @@ export default function RootLayout({ children }) {
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
         </Script>
 
-        {/* ✅ Meta Pixel Code */}
-        <Script id="facebook-pixel" strategy="lazyOnload">
+        {/* Meta Pixel. The fbq queue and PageView are set up as soon as the
+            page is interactive, so GTM's event tags (Lead, Contact, ...)
+            never fire before fbq exists; the library itself still loads when
+            the page is idle, then sends everything queued. */}
+        <Script id="facebook-pixel" strategy="afterInteractive">
           {`
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
             n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
             fbq('init', '1533953145456302');
             fbq('track', 'PageView');
           `}
         </Script>
+        <Script id="facebook-pixel-library" src="https://connect.facebook.net/en_US/fbevents.js" strategy="lazyOnload" />
+
+        {/* Named tracking events for GTM: bookings, calls, WhatsApp, forms. */}
+        <Tracking />
 
         {/* ✅ Fallback for no-JS browsers */}
         <noscript>

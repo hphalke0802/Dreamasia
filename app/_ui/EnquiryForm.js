@@ -21,6 +21,7 @@
 import React, { useId, useRef, useState } from 'react';
 import { IoCallOutline, IoLogoWhatsapp, IoMailOutline, IoCheckmarkCircle } from 'react-icons/io5';
 import { Section, SectionHeading } from '@/app/_ui/PageKit';
+import { track } from '@/app/_ui/Tracking';
 import { ENQUIRY_SHEET_URL, EVENTS_PHONE, MAIN_PHONE, WEB3FORMS_KEY } from '@/app/_data/park';
 
 const GUESTS = { name: 'guests', label: 'Number of guests', type: 'number', min: 1 };
@@ -151,6 +152,7 @@ export function EnquirySection({ kind = 'general', context, page, accent = '#6B1
   const uid = useId();
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const lastLogged = useRef('');
+  const started = useRef(false);
   const subject = context ? `${config.subject} — ${context}` : config.subject;
   const tab = page || context || TAB_FOR_KIND[kind] || 'Contact Us';
 
@@ -189,10 +191,19 @@ export function EnquirySection({ kind = 'general', context, page, accent = '#6B1
    * WhatsApp) is logged once.
    */
   const logToSheet = (lines, via, botcheck) => {
-    if (!ENQUIRY_SHEET_URL) return;
     const key = JSON.stringify(lines);
     if (key === lastLogged.current) return;
     lastLogged.current = key;
+    // The lead, once per distinct enquiry. Only the form's type and size are
+    // sent; names, numbers and messages never go to analytics.
+    const size = Number((lines.find(([k]) => /guests|group size/i.test(k)) || [])[1]);
+    track('generate_lead', {
+      form_page: tab,
+      enquiry_type: kind,
+      lead_method: via.toLowerCase(),
+      ...(size > 0 ? { group_size: size } : {}),
+    });
+    if (!ENQUIRY_SHEET_URL) return;
     const body = JSON.stringify({ page: tab, via, fields: lines, botcheck: botcheck || '' });
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(ENQUIRY_SHEET_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return;
@@ -249,6 +260,11 @@ export function EnquirySection({ kind = 'general', context, page, accent = '#6B1
 
       <form
         onSubmit={onSubmit}
+        onFocus={() => {
+          if (started.current) return;
+          started.current = true;
+          track('enquiry_start', { form_page: tab, enquiry_type: kind });
+        }}
         noValidate={false}
         className="rounded-[var(--radius-card)] bg-white p-5 ring-1 ring-hairline sm:p-8"
         style={{ ['--accent']: accent, ['--accent-ring']: `${accent}26` }}

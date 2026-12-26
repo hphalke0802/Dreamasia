@@ -38,6 +38,7 @@ import {
 } from 'react-icons/io5';
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa6';
 import { SOCIALS, GOOGLE_REVIEWS } from '@/app/_data/park';
+import { track } from '@/app/_ui/Tracking';
 
 /** Shared easing — quick out, soft settle. */
 const EASE = [0.22, 1, 0.36, 1];
@@ -947,7 +948,10 @@ export function Accordion({ items, accent = GRAPE }) {
           >
             <button
               type="button"
-              onClick={() => setOpen(isOpen ? -1 : i)}
+              onClick={() => {
+                if (!isOpen) track('faq_open', { faq_question: item.q });
+                setOpen(isOpen ? -1 : i);
+              }}
               aria-expanded={isOpen}
               className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-6 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset sm:px-6"
               style={{ ['--tw-ring-color']: tint(accent, 45) }}
@@ -1133,6 +1137,7 @@ export function FeatureVideo({ src, poster, title, label = 'Play video', portrai
     video.controls = true;
     setPlaying(true);
     video.play().catch(() => {});
+    track('video_play', { video_title: title || label });
   };
 
   return (

@@ -9,6 +9,7 @@ import BookingCircle from './BookingCircle/page';
 import { VisitorHours } from './_ui/Hours';
 import { EnquirySection } from './_ui/EnquiryForm';
 import JsonLd from './_ui/JsonLd';
+import { track } from './_ui/Tracking';
 import { HOME_PAGE, faqSchema, pageSchema } from './_data/seo';
 import { NAP, BOOKING_URL, SOCIALS, TICKET_PRICES, FREE_ENTRY } from './_data/park';
 import { PARKS_TABLE, VISIT_FAQS } from './_data/visit';
@@ -283,6 +284,7 @@ function TestimonialCard({ card }) {
       return;
     }
     window.dispatchEvent(new CustomEvent(SOUND_EVENT, { detail: card.videoId }));
+    track('video_sound_on', { video_title: card.title || card.videoId });
     v.muted = false;
     setSound(true);
     play();

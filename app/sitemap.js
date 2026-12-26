@@ -13,6 +13,5 @@ export default function sitemap() {
   return pagesData.pages.map((page) => ({
     url: pageUrl(page.path),
     lastModified: page.updated,
-    images: [`${pageUrl('/')}Assets/og/${page.key}.jpg`],
   }));
 }
