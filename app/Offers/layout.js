@@ -5,7 +5,7 @@ const PAGE = {
   key: 'offers',
   title: 'Offers & Packages | Dream Asia World, Nagpur',
   description:
-    'Current offers and packages for the water park, adventure park, amusement park and resort stays at Dream Asia World, Nagpur.',
+    'Offers at Dream Asia World, Nagpur, plus regular ticket prices: ₹799 child, ₹999 adult, ₹799 senior, free below 3.3 ft. Group packages on request.',
 };
 
 export const metadata = pageMetadata(PAGE);

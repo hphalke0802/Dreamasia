@@ -46,7 +46,7 @@ const PrivacyPolicy = () => {
 
             <strong>Usage Information: </strong>We gather data about how you interact with our services, including your browsing activities, preferences, and device information.<br /><br />
 
-            <strong>Cookies and Similar Technologies: </strong>We use cookies and similar tracking technologies to enhance your experience and analyze trends. You can control cookie preferences through your browser settings.
+            <strong>Cookies, Analytics and Advertising: </strong>We use Google Tag Manager, Google Analytics and the Meta (Facebook) Pixel to understand how visitors use this website: which pages are viewed, how far pages are scrolled, which buttons are pressed (such as Book Tickets, call or WhatsApp) and whether an enquiry form is sent. These tools set cookies and record device, browser and approximate location information; Meta may use it to show our ads to people who visited the site. We also remember, in your browser only, which website, campaign or advertisement brought you here, and attach that to any enquiry you send so we know which of our promotions work. The names, phone numbers, emails and messages you type into our forms are never sent to Google Analytics or Meta. You can block or delete cookies in your browser settings, and you can opt out of Google Analytics with Google's browser add-on.
           </p>
 
           <h2 className='text-xl font-bold mt-6 mb-2 text-[#1994D7]'>How We Use Your Information:</h2>
@@ -63,7 +63,7 @@ const PrivacyPolicy = () => {
           <h2 className='text-xl font-bold mt-6 mb-2 text-[#1994D7]'>Contact Us:</h2>
           <p className='mb-4'>
             If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us at support@dreamasiaworld.com.
-            By using our services, you consent to the collection and use of your information as outlined in this Privacy Policy. It is important to review this policy periodically for any updates or changes. Last updated: [Insert Date].
+            By using our services, you consent to the collection and use of your information as outlined in this Privacy Policy. It is important to review this policy periodically for any updates or changes. Last updated: 28 December 2026.
           </p>
         </div>
       </div>

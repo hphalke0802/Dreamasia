@@ -5,10 +5,39 @@ import { publicAsset } from '@/lib/publicAsset';
 import Navbar from '../Navbar/MainContent/page';
 import Footer from '../Footer/MainContent/page';
 import Maintenance from '../Miantenance/page';
-import { PageHero, Section, SectionHeading, CtaButton, Reveal, FeatureVideo } from '../_ui/PageKit';
+import { PageHero, Section, SectionHeading, CtaButton, Reveal, FeatureVideo, Accordion } from '../_ui/PageKit';
+import JsonLd from '../_ui/JsonLd';
+import { faqSchema } from '../_data/seo';
 import { EnquirySection } from '../_ui/EnquiryForm';
 import { IoPricetagOutline } from 'react-icons/io5';
-import { BOOKING_URL as OFFER_BOOKING_URL } from '../_data/park';
+import { BOOKING_URL as OFFER_BOOKING_URL, TICKET_PRICES, FREE_ENTRY, PARK_HOURS, EVENTS_PHONE } from '../_data/park';
+
+const TICKETS = [TICKET_PRICES.child, TICKET_PRICES.adult, TICKET_PRICES.senior];
+const priceList = TICKETS.map((t) => `${t.name} (${t.who}) ₹${t.price}`).join(', ');
+
+/**
+ * Questions people ask before they look for a deal. Every answer comes from
+ * park.js, so it stays true whether or not an offer is running.
+ */
+const FAQS = [
+  {
+    q: 'Are there any offers at Dream Asia World right now?',
+    a: `Live offers appear on this page as soon as the park publishes them. When no offer is running, tickets are at the regular price: ${priceList}. ${FREE_ENTRY}.`,
+  },
+  {
+    q: 'How much is a Dream Asia World ticket?',
+    a: `${priceList}. ${FREE_ENTRY}. Tickets can be booked online on the Dream Asia World booking site.`,
+  },
+  {
+    q: 'Do you have packages for schools, colleges and companies?',
+    a: `Yes. Group visits, school and college trips and corporate outings are planned by the events desk, who send a quote for your group size and date. Call or WhatsApp ${EVENTS_PHONE.display}, or send the enquiry form on this page.`,
+  },
+  {
+    q: 'Is Dream Asia World open every day?',
+    a: `Yes. The park is open every day of the week, Tuesdays included, from ${PARK_HOURS.opens} to ${PARK_HOURS.closes}.`,
+  },
+];
+
 
 
 /** One offer card: badge, artwork, title, expandable details, two actions. */
@@ -168,6 +197,49 @@ const Offers = () => {
                         </div>
                     </div>
                 )}
+            </Section>
+
+            {/* Regular prices and common questions: true even when no offer is live,
+                so the page always answers "how much" and "any deals" in plain text. */}
+            <JsonLd data={faqSchema(FAQS)} />
+            <Section id="prices" tone="white">
+                <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+                    <div className="lg:col-span-5">
+                        <SectionHeading
+                            eyebrow="Regular ticket prices"
+                            title="What a day at the park costs"
+                            highlight="costs"
+                            lead={`When no offer is running, Dream Asia World park tickets cost ${priceList}. ${FREE_ENTRY}. The park is open every day, ${PARK_HOURS.opens} to ${PARK_HOURS.closes}.`}
+                        />
+                        <table className="w-full overflow-hidden rounded-[var(--radius-card)] bg-paper text-left text-[15px] ring-1 ring-hairline">
+                            <caption className="sr-only">Dream Asia World park ticket prices</caption>
+                            <thead className="bg-paper-deep text-[13px] uppercase tracking-wide text-ink-soft">
+                                <tr>
+                                    <th scope="col" className="px-4 py-3">Ticket</th>
+                                    <th scope="col" className="px-4 py-3">For</th>
+                                    <th scope="col" className="px-4 py-3 text-right">Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {TICKETS.map((t) => (
+                                    <tr key={t.name} className="border-t border-hairline">
+                                        <th scope="row" className="px-4 py-3 font-semibold text-ink">{t.name}</th>
+                                        <td className="px-4 py-3 text-ink-soft">{t.who}</td>
+                                        <td className="px-4 py-3 text-right font-semibold text-ink">₹{t.price}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                        <div className="mt-6">
+                            <CtaButton href={OFFER_BOOKING_URL}>Book Tickets</CtaButton>
+                        </div>
+                    </div>
+                    <div className="lg:col-span-7">
+                        <Reveal>
+                            <Accordion items={FAQS} />
+                        </Reveal>
+                    </div>
+                </div>
             </Section>
 
             {/* Festive feature — the client's Diwali promotion, played only on request. */}

@@ -18,10 +18,10 @@
  * scripts/enquiries-sheet.gs). It is logged when the visitor presses send, so
  * an enquiry is kept even if they never press Send inside WhatsApp.
  */
-import React, { useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { IoCallOutline, IoLogoWhatsapp, IoMailOutline, IoCheckmarkCircle } from 'react-icons/io5';
 import { Section, SectionHeading } from '@/app/_ui/PageKit';
-import { track } from '@/app/_ui/Tracking';
+import { leadSource, pageInfo, track } from '@/app/_ui/Tracking';
 import { ENQUIRY_SHEET_URL, EVENTS_PHONE, MAIN_PHONE, WEB3FORMS_KEY } from '@/app/_data/park';
 
 const GUESTS = { name: 'guests', label: 'Number of guests', type: 'number', min: 1 };
@@ -105,6 +105,35 @@ const KINDS = {
   },
 };
 
+/**
+ * Lead details for analytics: what is being booked and when, never who.
+ * Only choices from fixed lists, counts and dates go out; names, numbers,
+ * emails and messages never do.
+ */
+const DETAIL_FIELDS = ['function', 'venue', 'groupType', 'property', 'topic', 'plan', 'stay'];
+const dayOf = (v) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+};
+function leadDetails(data) {
+  const out = {};
+  const detail = DETAIL_FIELDS.map((k) => data.get(k)).filter(Boolean).join(' | ');
+  if (detail) out.enquiry_detail = String(detail).slice(0, 100);
+  const visit = dayOf(data.get('date')) || dayOf(data.get('checkIn'));
+  if (visit) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    out.days_to_visit = Math.round((visit - today) / 86400000);
+    out.visit_month = `${visit.getFullYear()}-${String(visit.getMonth() + 1).padStart(2, '0')}`;
+    out.visit_weekday = visit.toLocaleDateString('en-GB', { weekday: 'long' });
+  }
+  const out2 = dayOf(data.get('checkOut'));
+  if (visit && out2 && out2 > visit) out.nights = Math.round((out2 - visit) / 86400000);
+  const rooms = Number(data.get('rooms'));
+  if (rooms > 0) out.rooms = rooms;
+  return out;
+}
+
 const input =
   'w-full rounded-xl border border-hairline bg-paper px-4 py-3 text-[15px] text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-ink-muted focus:border-[color:var(--accent)] focus:ring-4 focus:ring-[color:var(--accent-ring)]';
 
@@ -153,6 +182,11 @@ export function EnquirySection({ kind = 'general', context, page, accent = '#6B1
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const lastLogged = useRef('');
   const started = useRef(false);
+  const submitted = useRef(false);
+  const lastField = useRef('');
+  const lastError = useRef(0);
+  const formRef = useRef(null);
+  const formPageInfo = useRef(null);
   const subject = context ? `${config.subject} — ${context}` : config.subject;
   const tab = page || context || TAB_FOR_KIND[kind] || 'Contact Us';
 
@@ -190,10 +224,12 @@ export function EnquirySection({ kind = 'general', context, page, accent = '#6B1
    * switching to WhatsApp; the same enquiry sent twice (email, then
    * WhatsApp) is logged once.
    */
-  const logToSheet = (lines, via, botcheck) => {
+  const logToSheet = (lines, via, botcheck, data) => {
     const key = JSON.stringify(lines);
     if (key === lastLogged.current) return;
     lastLogged.current = key;
+    submitted.current = true;
+    const source = leadSource();
     // The lead, once per distinct enquiry. Only the form's type and size are
     // sent; names, numbers and messages never go to analytics.
     const size = Number((lines.find(([k]) => /guests|group size/i.test(k)) || [])[1]);
@@ -202,9 +238,19 @@ export function EnquirySection({ kind = 'general', context, page, accent = '#6B1
       enquiry_type: kind,
       lead_method: via.toLowerCase(),
       ...(size > 0 ? { group_size: size } : {}),
+      ...(data ? leadDetails(data) : {}),
+      ...source,
     });
     if (!ENQUIRY_SHEET_URL) return;
-    const body = JSON.stringify({ page: tab, via, fields: lines, botcheck: botcheck || '' });
+    // Where the lead came from goes in the Sheet too (not in the WhatsApp text).
+    const sourceLines = [
+      ['Source', `${source.lead_source} / ${source.lead_medium}`],
+      ['Campaign', source.lead_campaign],
+      ['Landing page', source.landing_page],
+      ['First visit', [source.first_source, source.first_visit].filter(Boolean).join(', ')],
+      ['Form page URL', window.location.pathname],
+    ].filter(([, v]) => v);
+    const body = JSON.stringify({ page: tab, via, fields: [...lines, ...sourceLines], botcheck: botcheck || '' });
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(ENQUIRY_SHEET_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return;
     } catch {}
@@ -214,14 +260,14 @@ export function EnquirySection({ kind = 'general', context, page, accent = '#6B1
   const sendWhatsApp = (form) => {
     if (!form.reportValidity()) return;
     const { data, lines } = collect(form);
-    logToSheet(lines, 'WhatsApp', data.get('botcheck'));
+    logToSheet(lines, 'WhatsApp', data.get('botcheck'), data);
     const text = [`*${subject}* (from dreamasiaworld.com)`, '', ...lines.map(([k, v]) => `${k}: ${v}`)].join('\n');
     window.open(`https://wa.me/${config.phone.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   const sendEmail = async (form) => {
     const { data, lines } = collect(form);
-    logToSheet(lines, 'Email', data.get('botcheck'));
+    logToSheet(lines, 'Email', data.get('botcheck'), data);
     setStatus('sending');
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
@@ -237,10 +283,13 @@ export function EnquirySection({ kind = 'general', context, page, accent = '#6B1
         }),
       });
       const json = await res.json().catch(() => ({}));
-      setStatus(res.ok && json.success !== false ? 'sent' : 'error');
+      const ok = res.ok && json.success !== false;
+      setStatus(ok ? 'sent' : 'error');
+      if (!ok) track('enquiry_send_failed', { form_page: tab, enquiry_type: kind, lead_method: 'email' });
       if (res.ok) form.reset();
     } catch {
       setStatus('error');
+      track('enquiry_send_failed', { form_page: tab, enquiry_type: kind, lead_method: 'email' });
     }
   };
 
@@ -251,6 +300,26 @@ export function EnquirySection({ kind = 'general', context, page, accent = '#6B1
     else sendWhatsApp(form);
   };
 
+  // Started but never sent: report where they stopped, when they leave the
+  // page or the tab is closed.
+  useEffect(() => {
+    const abandon = () => {
+      if (!started.current || submitted.current) return;
+      submitted.current = true; // report once
+      const form = formRef.current;
+      const filled = form
+        ? Array.from(form.elements).filter((el) => el.name && el.name !== 'botcheck' && String(el.value || '').trim()).length
+        : 0;
+      // Label it with the page the form was on, not the page they moved to.
+      track('enquiry_abandon', { ...(formPageInfo.current || {}), form_page: tab, enquiry_type: kind, last_field: lastField.current, fields_filled: filled });
+    };
+    window.addEventListener('pagehide', abandon);
+    return () => {
+      window.removeEventListener('pagehide', abandon);
+      abandon();
+    };
+  }, [tab, kind]);
+
   const button =
     'inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 disabled:cursor-wait disabled:opacity-60';
 
@@ -260,10 +329,20 @@ export function EnquirySection({ kind = 'general', context, page, accent = '#6B1
 
       <form
         onSubmit={onSubmit}
-        onFocus={() => {
+        ref={formRef}
+        onFocus={(e) => {
+          const name = e.target && e.target.name;
+          if (name && name !== 'botcheck') lastField.current = name;
           if (started.current) return;
           started.current = true;
-          track('enquiry_start', { form_page: tab, enquiry_type: kind });
+          formPageInfo.current = pageInfo();
+          track('enquiry_start', { form_page: tab, enquiry_type: kind, first_field: name || '' });
+        }}
+        onInvalidCapture={(e) => {
+          // One report per send attempt: the first field the browser rejected.
+          if (Date.now() - lastError.current < 1000) return;
+          lastError.current = Date.now();
+          track('enquiry_error', { form_page: tab, enquiry_type: kind, invalid_field: (e.target && e.target.name) || '' });
         }}
         noValidate={false}
         className="rounded-[var(--radius-card)] bg-white p-5 ring-1 ring-hairline sm:p-8"
